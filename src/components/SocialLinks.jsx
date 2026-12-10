@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 import {
-  Mail,
   Linkedin,
-  Github,
+  Mail,
+  Phone,
   ExternalLink,
 } from "lucide-react";
 import AOS from "aos";
@@ -12,31 +12,31 @@ import { useLanguage } from "../i18n/LanguageContext";
 const socialLinks = [
   {
     name: "LinkedIn",
-    displayName: "Let's Connect",
-    subText: "on LinkedIn",
+    displayName: "LinkedIn",
+    subText: "linkedin.com/in/william-kisob-079993451",
     icon: Linkedin,
-    url: "https://www.linkedin.com/in/fernando-gamba-566151b",
-    color: "#0A66C2",
-    gradient: "from-[#0A66C2] to-[#0077B5]",
+    url: "https://www.linkedin.com/in/william-kisob-079993451",
+    color: "#0a66c2",
+    gradient: "from-[#0a66c2] to-[#004182]",
     isPrimary: true,
   },
   {
     name: "Email",
     displayName: "Email",
-    subText: "fernando.g2i.ai@gmail.com",
+    subText: "William.techlogic@gmail.com",
     icon: Mail,
-    url: "mailto:fernando.g2i.ai@gmail.com",
-    color: "#a855f7",
-    gradient: "from-[#6366f1] to-[#a855f7]",
+    url: "mailto:William.techlogic@gmail.com",
+    color: "#0a66c2",
+    gradient: "from-[#0a66c2] to-[#004182]",
   },
   {
-    name: "GitHub",
-    displayName: "GitHub",
-    subText: "fgamba",
-    icon: Github,
-    url: "https://github.com/fgamba",
-    color: "#ffffff",
-    gradient: "from-[#333333] to-[#24292e]",
+    name: "Phone",
+    displayName: "Phone",
+    subText: "+1 (443) 530-4763",
+    icon: Phone,
+    url: "tel:+14435304763",
+    color: "#057642",
+    gradient: "from-[#057642] to-[#057642]",
   },
 ];
 
@@ -53,12 +53,12 @@ const SocialLinks = () => {
   }, []);
 
   return (
-    <div className="w-full bg-gradient-to-br from-white/10 to-white/5 rounded-2xl p-6 py-8 backdrop-blur-xl">
+    <div className="w-full rounded-2xl">
       <h3
-        className="text-xl font-semibold text-white mb-6 flex items-center gap-2"
+        className="text-xl font-semibold text-[#191919] mb-6 flex items-center gap-2"
         data-aos="fade-down" 
       >
-        <span className="inline-block w-8 h-1 bg-indigo-500 rounded-full"></span>
+        <span className="inline-block w-8 h-1 bg-[#0a66c2] rounded-full"></span>
         {t("connect")}
       </h3>
 
@@ -69,8 +69,8 @@ const SocialLinks = () => {
           target="_blank"
           rel="noopener noreferrer"
           className="group relative flex items-center justify-between p-4 rounded-lg 
-                     bg-white/5 border border-white/10 overflow-hidden
-                     hover:border-white/20 transition-all duration-500"
+                     bg-[#f3f2ef] border border-[#e0dfdc] overflow-hidden
+                     hover:border-[#0a66c2] transition-all duration-500"
           data-aos="fade-up"
           data-aos-delay="100" 
         >
@@ -81,7 +81,7 @@ const SocialLinks = () => {
           />
 
           {/* Content Container */}
-          <div className="relative flex items-center gap-4">
+          <div className="relative flex min-w-0 items-center gap-4">
             {/* Icon Container */}
             <div className="relative flex items-center justify-center">
               <div
@@ -98,19 +98,19 @@ const SocialLinks = () => {
             </div>
 
             {/* Text Container */}
-            <div className="flex flex-col">
-              <span className="text-lg font-bold pt-[0.2rem] text-gray-200 tracking-tight leading-none group-hover:text-white transition-colors duration-300">
-                {t("letsConnect")}
+            <div className="flex min-w-0 flex-col">
+              <span className="text-lg font-bold pt-[0.2rem] text-[#191919] tracking-tight leading-none group-hover:text-[#0a66c2] transition-colors duration-300">
+                {linkedIn.displayName}
               </span>
-              <span className="text-sm text-gray-400 group-hover:text-gray-300 transition-colors duration-300">
-                {t("onLinkedIn")}
+              <span className="truncate text-sm text-[#666666] group-hover:text-[#191919] transition-colors duration-300">
+                {linkedIn.subText}
               </span>
             </div>
           </div>
 
           {/* External Link */}
           <ExternalLink
-            className="relative w-5 h-5 text-gray-500 group-hover:text-white
+            className="relative w-5 h-5 text-gray-500 group-hover:text-[#0a66c2]
                        opacity-0 group-hover:opacity-100 transition-all duration-300
                        transform group-hover:translate-x-0 -translate-x-1"
           />
@@ -132,8 +132,8 @@ const SocialLinks = () => {
               target="_blank"
               rel="noopener noreferrer"
               className="group relative flex items-center gap-3 p-4 rounded-xl 
-                               bg-white/5 border border-white/10 overflow-hidden
-                               hover:border-white/20 transition-all duration-500"
+                               bg-[#f3f2ef] border border-[#e0dfdc] overflow-hidden
+                               hover:border-[#0a66c2] transition-all duration-500"
               data-aos="fade-up" 
               data-aos-delay={200 + index * 100} 
             >
@@ -158,16 +158,16 @@ const SocialLinks = () => {
 
               {/* Text Container */}
               <div className="flex flex-col min-w-0">
-                <span className="text-sm font-bold text-gray-200 group-hover:text-white transition-colors duration-300">
+                <span className="text-sm font-bold text-[#191919] group-hover:text-[#0a66c2] transition-colors duration-300">
                   {link.displayName}
                 </span>
-                <span className="text-xs text-gray-400 truncate group-hover:text-gray-300 transition-colors duration-300">
+                <span className="text-xs text-[#666666] truncate group-hover:text-[#191919] transition-colors duration-300">
                   {link.subText}
                 </span>
               </div>
 
               <ExternalLink
-                className="w-4 h-4 text-gray-500 group-hover:text-white ml-auto
+                className="w-4 h-4 text-gray-500 group-hover:text-[#0a66c2] ml-auto
                                        opacity-0 group-hover:opacity-100 transition-all duration-300
                                        transform group-hover:translate-x-0 -translate-x-2"
               />

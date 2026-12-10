@@ -46,10 +46,13 @@ const ContactPage = () => {
 
     try {
       // EmailJS configuration
-      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_page3ar';
-      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_hordn1h';
-      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '99o0MgHfdJvDvUD_A';
-      const organizerEmail = "fernando.g2i.ai@gmail.com";
+      const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+      const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+      const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+      if (!serviceId || !templateId || !publicKey) {
+        throw new Error("The contact form is not configured yet. Email William.techlogic@gmail.com directly.");
+      }
+      const organizerEmail = "William.techlogic@gmail.com";
 
       // Prepare template parameters (match your EmailJS template variables)
       const templateParams = {
@@ -67,7 +70,7 @@ const ContactPage = () => {
         title: 'Success!',
         text: 'Your message has been sent successfully!',
         icon: 'success',
-        confirmButtonColor: '#6366f1',
+        confirmButtonColor: '#0a66c2',
         timer: 2000,
         timerProgressBar: true
       });
@@ -101,10 +104,10 @@ const ContactPage = () => {
         title: 'Failed!',
         text: errorMessage,
         icon: 'error',
-        confirmButtonColor: '#6366f1',
+        confirmButtonColor: '#0a66c2',
         footer: isTokenError 
-          ? '<a href="https://dashboard.emailjs.com/admin/integration" target="_blank" style="color: #6366f1;">Reconnect Gmail in EmailJS Dashboard</a>'
-          : '<a href="https://dashboard.emailjs.com/admin" target="_blank" style="color: #6366f1;">Check EmailJS Dashboard</a>'
+          ? '<a href="https://dashboard.emailjs.com/admin/integration" target="_blank" style="color: #0a66c2;">Reconnect Gmail in EmailJS Dashboard</a>'
+          : '<a href="https://dashboard.emailjs.com/admin" target="_blank" style="color: #0a66c2;">Check EmailJS Dashboard</a>'
       });
     } finally {
       setIsSubmitting(false);
@@ -119,14 +122,14 @@ const ContactPage = () => {
           data-aos-duration="1000"
           className="text-xl md:text-2xl font-bold flex items-center gap-2 w-full"
         >
-          <span className="text-[#a78bfa]">03.</span>
-          <span className="text-[#a855f7]">{t("contact")}</span>
-          <span className="h-[1px] flex-1 bg-gradient-to-r from-[#a855f7]/60 to-transparent ml-2"></span>
+          <span className="text-[#0a66c2]">03.</span>
+          <span className="text-[#0a66c2]">{t("contact")}</span>
+          <span className="h-[1px] flex-1 bg-gradient-to-r from-[#0a66c2]/60 to-transparent ml-2"></span>
         </h2>
         <p
           data-aos="fade-up"
           data-aos-duration="1100"
-          className="text-slate-400 max-w-2xl text-sm md:text-base mt-2"
+          className="text-[#666666] max-w-2xl text-sm md:text-base mt-2"
         >
           {t("contactLead")}
         </p>
@@ -138,17 +141,17 @@ const ContactPage = () => {
       >
         <div className="container px-[1%] grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Form Part */}
-          <div className="bg-white/5 backdrop-blur-xl rounded-3xl shadow-2xl p-5 py-10 sm:p-10 transform transition-all duration-500 hover:shadow-[#6366f1]/10">
+          <div className="bg-white rounded-3xl border border-[#e0dfdc] shadow-sm p-5 py-10 sm:p-10 transform transition-all duration-500 hover:shadow-[#004182]/10">
             <div className="flex justify-between items-start mb-8">
               <div>
-                <h2 className="text-4xl font-bold mb-3 text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7]">
+                <h2 className="text-4xl font-bold mb-3 text-transparent bg-clip-text bg-gradient-to-r from-[#004182] to-[#0a66c2]">
                   {t("contactTitle")}
                 </h2>
-                <p className="text-gray-400">
+                <p className="text-[#666666]">
                   {t("contactBody")}
                 </p>
               </div>
-              <Share2 className="w-10 h-10 text-[#6366f1] opacity-50" />
+              <Share2 className="w-10 h-10 text-[#004182] opacity-50" />
             </div>
 
             <form 
@@ -160,7 +163,7 @@ const ContactPage = () => {
                 data-aos-delay="100"
                 className="relative group"
               >
-                <User className="absolute left-4 top-4 w-5 h-5 text-gray-400 group-focus-within:text-[#6366f1] transition-colors" />
+                <User className="absolute left-4 top-4 w-5 h-5 text-[#666666] group-focus-within:text-[#0a66c2] transition-colors" />
                 <input
                   type="text"
                   name="name"
@@ -168,7 +171,7 @@ const ContactPage = () => {
                   value={formData.name}
                   onChange={handleChange}
                   disabled={isSubmitting}
-                  className="w-full p-4 pl-12 bg-white/10 rounded-xl border border-white/20 placeholder-gray-500 text-white focus:outline-none focus:ring-2 focus:ring-[#6366f1]/30 transition-all duration-300 hover:border-[#6366f1]/30 disabled:opacity-50"
+                  className="w-full p-4 pl-12 bg-white rounded-xl border border-[#e0dfdc] placeholder-[#666666] text-[#191919] focus:outline-none focus:ring-2 focus:ring-[#0a66c2]/30 transition-all duration-300 hover:border-[#0a66c2]/40 disabled:opacity-50"
                   required
                 />
               </div>
@@ -177,7 +180,7 @@ const ContactPage = () => {
                 data-aos-delay="200"
                 className="relative group"
               >
-                <Mail className="absolute left-4 top-4 w-5 h-5 text-gray-400 group-focus-within:text-[#6366f1] transition-colors" />
+                <Mail className="absolute left-4 top-4 w-5 h-5 text-[#666666] group-focus-within:text-[#0a66c2] transition-colors" />
                 <input
                   type="email"
                   name="email"
@@ -185,7 +188,7 @@ const ContactPage = () => {
                   value={formData.email}
                   onChange={handleChange}
                   disabled={isSubmitting}
-                  className="w-full p-4 pl-12 bg-white/10 rounded-xl border border-white/20 placeholder-gray-500 text-white focus:outline-none focus:ring-2 focus:ring-[#6366f1]/30 transition-all duration-300 hover:border-[#6366f1]/30 disabled:opacity-50"
+                  className="w-full p-4 pl-12 bg-white rounded-xl border border-[#e0dfdc] placeholder-[#666666] text-[#191919] focus:outline-none focus:ring-2 focus:ring-[#0a66c2]/30 transition-all duration-300 hover:border-[#0a66c2]/40 disabled:opacity-50"
                   required
                 />
               </div>
@@ -194,14 +197,14 @@ const ContactPage = () => {
                 data-aos-delay="300"
                 className="relative group"
               >
-                <MessageSquare className="absolute left-4 top-4 w-5 h-5 text-gray-400 group-focus-within:text-[#6366f1] transition-colors" />
+                <MessageSquare className="absolute left-4 top-4 w-5 h-5 text-[#666666] group-focus-within:text-[#0a66c2] transition-colors" />
                 <textarea
                   name="message"
                   placeholder={t("yourMessage")}
                   value={formData.message}
                   onChange={handleChange}
                   disabled={isSubmitting}
-                  className="w-full resize-none p-4 pl-12 bg-white/10 rounded-xl border border-white/20 placeholder-gray-500 text-white focus:outline-none focus:ring-2 focus:ring-[#6366f1]/30 transition-all duration-300 hover:border-[#6366f1]/30 h-[9.9rem] disabled:opacity-50"
+                  className="w-full resize-none p-4 pl-12 bg-white rounded-xl border border-[#e0dfdc] placeholder-[#666666] text-[#191919] focus:outline-none focus:ring-2 focus:ring-[#0a66c2]/30 transition-all duration-300 hover:border-[#0a66c2]/40 h-[9.9rem] disabled:opacity-50"
                   required
                 />
               </div>
@@ -210,7 +213,7 @@ const ContactPage = () => {
                 data-aos-delay="400"
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white py-4 rounded-xl font-semibold transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-[#6366f1]/20 active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
+                className="w-full bg-[#0a66c2] text-white hover:bg-[#004182] py-4 rounded-xl font-semibold transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-[#004182]/20 active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100"
               >
                 <Send className="w-5 h-5" />
                 {isSubmitting ? (t("send") + "...") : t("send")}
@@ -219,7 +222,7 @@ const ContactPage = () => {
           </div>
 
           {/* Connect With Me Part */}
-          <div className="bg-white/5 backdrop-blur-xl rounded-3xl shadow-2xl p-5 py-10 sm:p-10 transform transition-all duration-500 hover:shadow-[#6366f1]/10">
+          <div className="bg-white rounded-3xl border border-[#e0dfdc] shadow-sm p-5 py-10 sm:p-10 transform transition-all duration-500 hover:shadow-[#004182]/10">
             <SocialLinks />
           </div>
         </div>
@@ -234,9 +237,9 @@ const ContactPage = () => {
               data-aos-duration="1000"
               className="text-xl md:text-2xl font-bold flex items-center gap-2 w-full"
             >
-              <span className="text-[#a78bfa]">04.</span>
-              <span className="text-[#a855f7]">{t("appointmentTitle")}</span>
-              <span className="h-[1px] flex-1 bg-gradient-to-r from-[#a855f7]/60 to-transparent ml-2"></span>
+              <span className="text-[#0a66c2]">04.</span>
+              <span className="text-[#0a66c2]">{t("appointmentTitle")}</span>
+              <span className="h-[1px] flex-1 bg-gradient-to-r from-[#0a66c2]/60 to-transparent ml-2"></span>
             </h2>
           </div>
 

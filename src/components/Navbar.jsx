@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { Menu, X, Star } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useLanguage } from "../i18n/LanguageContext";
-import LanguageSwitch from "./LanguageSwitch";
 
 const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -83,87 +82,50 @@ const Navbar = () => {
 
     return (
         <nav
-            className={`fixed w-full top-0 z-50 transition-all duration-500 ${
-                isOpen
-                    ? "bg-[#030014]"
-                    : scrolled
-                    ? "bg-[#030014]/50 backdrop-blur-xl"
-                    : "bg-transparent"
+            className={`fixed w-full top-0 z-50 border-b border-[#e0dfdc] bg-white/95 backdrop-blur-md transition-shadow duration-300 ${
+                scrolled ? "shadow-sm" : ""
             }`}
         >
-            <div className="mx-auto px-[5%] sm:px-[5%] lg:px-[10%]">
+            <div className="mx-auto px-[5%] lg:px-[10%]">
                 <div className="flex items-center justify-between h-16">
-                    {/* Logo */}
-                    <div className="flex-shrink-0">
-                        <a
-                            href="#Home"
-                            onClick={(e) => scrollToSection(e, "#Home")}
-                            className="relative inline-block group"
-                        >
-                            <span className="text-2xl font-bold bg-gradient-to-r from-[#a855f7] via-[#6366f1] to-[#a855f7] bg-clip-text text-transparent animate-gradient">
-                                FG
-                            </span>
-                            {/* Top-right star */}
-                            <Star 
-                                className="absolute -top-1 -right-1 w-3 h-3 fill-[#a855f7] text-[#6366f1] opacity-70 group-hover:opacity-100 transition-all duration-300 animate-star-twinkle"
-                                style={{ animationDelay: '0s' }}
-                            />
-                            {/* Bottom-left star */}
-                            <Star 
-                                className="absolute -bottom-1 -left-1 w-2.5 h-2.5 fill-[#6366f1] text-[#a855f7] opacity-70 group-hover:opacity-100 transition-all duration-300 animate-star-twinkle"
-                                style={{ animationDelay: '1s' }}
-                            />
-                        </a>
-                    </div>
-        
-                    {/* Desktop Navigation */}
+                    <a
+                        href="#Home"
+                        onClick={(e) => scrollToSection(e, "#Home")}
+                        className="font-serif text-lg tracking-tight text-[#191919]"
+                    >
+                        William Kisob
+                    </a>
+
                     <div className="hidden md:block">
-                        <div className="ml-8 flex items-center space-x-6">
+                        <div className="ml-8 flex items-center space-x-7">
                             {navItems.map((item) => (
                                 <a
                                     key={item.label}
                                     href={item.href}
                                     onClick={(e) => scrollToSection(e, item.href)}
-                                    className="group relative px-1 py-2 text-sm font-medium"
+                                    className={`text-sm font-medium transition-colors ${
+                                        activeSection === item.href.substring(1)
+                                            ? "text-[#191919]"
+                                            : "text-[#666666] hover:text-[#0a66c2]"
+                                    }`}
                                 >
-                                    <span
-                                        className={`relative z-10 transition-colors duration-300 ${
-                                            activeSection === item.href.substring(1)
-                                                ? "bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-transparent font-semibold"
-                                                : "text-[#e2d3fd] group-hover:text-white"
-                                        }`}
-                                    >
-                                        {item.label}
-                                    </span>
-                                    <span
-                                        className={`absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-[#6366f1] to-[#a855f7] transform origin-left transition-transform duration-300 ${
-                                            activeSection === item.href.substring(1)
-                                                ? "scale-x-100"
-                                                : "scale-x-0 group-hover:scale-x-100"
-                                        }`}
-                                    />
+                                    {item.label}
                                 </a>
                             ))}
-                            <LanguageSwitch />
-                            {/* Book Appointment Button */}
                             <a
                                 href="#Appointment"
                                 onClick={scrollToAppointment}
-                                className="relative px-4 py-2 text-sm font-semibold bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white rounded-lg shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-105 active:scale-95 transition-all duration-300"
+                                className="rounded-full bg-[#0a66c2] px-4 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-[#004182]"
                             >
-                                <span className="relative z-10">{t("bookAppointment")}</span>
-                                <span className="absolute inset-0 bg-gradient-to-r from-[#a855f7] to-[#6366f1] rounded-lg opacity-0 hover:opacity-100 transition-opacity duration-300"></span>
+                                {t("bookAppointment")}
                             </a>
                         </div>
                     </div>
         
-                    {/* Mobile Menu Button */}
                     <div className="md:hidden">
                         <button
                             onClick={() => setIsOpen(!isOpen)}
-                            className={`relative p-2 text-[#e2d3fd] hover:text-white transition-transform duration-300 ease-in-out transform ${
-                                isOpen ? "rotate-90 scale-125" : "rotate-0 scale-100"
-                            }`}
+                            className="relative p-2 text-[#666666] hover:text-[#191919]"
                         >
                             {isOpen ? (
                                 <X className="w-6 h-6" />
@@ -175,27 +137,23 @@ const Navbar = () => {
                 </div>
             </div>
         
-            {/* Mobile Menu */}
             <div
-                className={`md:hidden transition-all duration-300 ease-in-out ${
+                className={`md:hidden bg-white transition-all duration-300 ease-in-out ${
                     isOpen
                         ? "max-h-screen opacity-100"
                         : "max-h-0 opacity-0 overflow-hidden"
                 }`}
             >
-                <div className="px-4 py-6 space-y-4">
-                    <div className="px-4">
-                        <LanguageSwitch />
-                    </div>
+                <div className="px-4 py-6 space-y-2">
                     {navItems.map((item, index) => (
                         <a
                             key={item.label}
                             href={item.href}
                             onClick={(e) => scrollToSection(e, item.href)}
-                            className={`block px-4 py-3 text-lg font-medium transition-all duration-300 ease ${
+                            className={`block px-4 py-3 text-base font-medium ${
                                 activeSection === item.href.substring(1)
-                                    ? "bg-gradient-to-r from-[#6366f1] to-[#a855f7] bg-clip-text text-transparent font-semibold"
-                                    : "text-[#e2d3fd] hover:text-white"
+                                    ? "text-[#191919]"
+                                    : "text-[#666666]"
                             }`}
                             style={{
                                 transitionDelay: `${index * 100}ms`,
@@ -206,11 +164,10 @@ const Navbar = () => {
                             {item.label}
                         </a>
                     ))}
-                    {/* Book Appointment Button - Mobile */}
                     <a
                         href="#Appointment"
                         onClick={scrollToAppointment}
-                        className="block px-4 py-3 text-lg font-semibold bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white rounded-lg shadow-lg shadow-indigo-500/30 text-center hover:shadow-indigo-500/50 transition-all duration-300"
+                        className="block px-4 py-3 text-center text-base font-semibold text-white bg-[#0a66c2] rounded-full"
                         style={{
                             transitionDelay: `${navItems.length * 100}ms`,
                             transform: isOpen ? "translateX(0)" : "translateX(50px)",

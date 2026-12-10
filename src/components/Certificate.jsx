@@ -1,9 +1,9 @@
 import React, { useState } from "react"
-import { Modal, IconButton, Box, Fade, Backdrop, Zoom, Typography } from "@mui/material"
+import { Modal, IconButton, Box, Backdrop, Typography } from "@mui/material"
 import CloseIcon from "@mui/icons-material/Close"
 import FullscreenIcon from "@mui/icons-material/Fullscreen"
 
-const Certificate = ({ ImgSertif }) => {
+const Certificate = ({ ImgSertif, title = "Certificate" }) => {
 	const [open, setOpen] = useState(false)
 
 	const handleOpen = () => {
@@ -40,31 +40,25 @@ const Certificate = ({ ImgSertif }) => {
 						},
 					},
 				}}>
-				{/* Certificate Image with Initial Filter */}
 				<Box
 					sx={{
 						position: "relative",
-						"&::before": {
-							content: '""',
-							position: "absolute",
-							top: 0,
-							left: 0,
-							right: 0,
-							bottom: 0,
-							backgroundColor: "rgba(0, 0, 0, 0.1)",
-							zIndex: 1,
-						},
+						width: "100%",
+						aspectRatio: "4 / 3",
+						backgroundColor: "#f3f2ef",
 					}}>
 					<img
 						className="certificate-image"
 						src={ImgSertif}
-						alt="Certificate"
+						alt={title}
 						style={{
+							position: "absolute",
+							inset: 0,
 							width: "100%",
-							height: "auto",
+							height: "100%",
 							display: "block",
-							objectFit: "cover",
-							filter: "contrast(1.10) brightness(0.9) saturate(1.1)",
+							objectFit: "contain",
+							objectPosition: "center",
 							transition: "filter 0.3s ease",
 						}}
 						onClick={handleOpen}
@@ -179,7 +173,7 @@ const Certificate = ({ ImgSertif }) => {
 					{/* Modal Image */}
 					<img
 						src={ImgSertif}
-						alt="Certificate Full View"
+						alt={title}
 						style={{
 							display: "block",
 							maxWidth: "100%",

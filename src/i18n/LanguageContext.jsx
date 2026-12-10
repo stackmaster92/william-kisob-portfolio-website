@@ -1,32 +1,18 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
+import React, { createContext, useContext, useEffect, useMemo } from "react";
 import { translations } from "./translations";
 
 const LanguageContext = createContext(null);
 
-const readStoredLanguage = () => {
-  if (typeof window === "undefined") return "en";
-  const stored = window.localStorage.getItem("lang");
-  return stored === "es" || stored === "en" ? stored : "en";
-};
-
 export const LanguageProvider = ({ children }) => {
-  const [lang, setLangState] = useState(readStoredLanguage);
-
-  const setLang = (next) => {
-    const value = next === "es" ? "es" : "en";
-    setLangState(value);
-    window.localStorage.setItem("lang", value);
-  };
-
   useEffect(() => {
-    document.documentElement.lang = lang === "es" ? "es" : "en";
-  }, [lang]);
+    document.documentElement.lang = "en";
+    window.localStorage.removeItem("lang");
+  }, []);
 
   const value = useMemo(() => {
-    const dictionary = translations[lang] || translations.en;
-    const t = (key) => dictionary[key] ?? translations.en[key] ?? key;
-    return { lang, setLang, t };
-  }, [lang]);
+    const t = (key) => translations.en[key] ?? key;
+    return { t };
+  }, []);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 };

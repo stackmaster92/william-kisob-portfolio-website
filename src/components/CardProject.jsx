@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ExternalLink, ArrowRight } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 
-const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
+const CardProject = ({ Img, Title, Description, Company, Period, Link: ProjectLink, id, ImageFit = "cover" }) => {
   const { t } = useLanguage();
   const handleLiveDemo = (e) => {
     if (!ProjectLink) {
@@ -22,60 +22,56 @@ const CardProject = ({ Img, Title, Description, Link: ProjectLink, id }) => {
 
   return (
     <div className="group relative w-full h-full flex">
-      <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-slate-900/90 to-slate-800/90 backdrop-blur-lg border border-white/10 shadow-2xl transition-all duration-300 hover:shadow-purple-500/20 flex flex-col h-full w-full">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-500/10 via-purple-500/10 to-pink-500/10 opacity-50 group-hover:opacity-70 transition-opacity duration-300"></div>
-    
+      <div className="relative overflow-hidden rounded-xl border border-[#e0dfdc] bg-white shadow-sm hover:shadow-md flex flex-col h-full w-full transition-shadow">
         <div className="relative p-5 z-10 flex flex-col h-full">
-          <div className="relative overflow-hidden rounded-lg h-48 flex-shrink-0">
+          <div className="relative overflow-hidden rounded-lg h-48 flex-shrink-0 bg-[#f3f6f8]">
             <img
               src={Img}
-              alt={Title}
-              className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
+              alt={Company || Title}
+              className={`w-full h-full ${ImageFit === "contain" ? "object-contain p-6" : "object-cover object-top"}`}
             />
           </div>
           
           <div className="mt-4 space-y-3 flex flex-col flex-grow">
-            <h3 className="text-xl font-semibold bg-gradient-to-r from-blue-200 via-purple-200 to-pink-200 bg-clip-text text-transparent">
+            <h3 className="text-xl font-semibold text-[#191919]">
               {Title}
             </h3>
+            {(Company || Period) && (
+              <p className="text-sm font-medium text-[#0a66c2]">
+                {[Company, Period].filter(Boolean).join(" · ")}
+              </p>
+            )}
             
-            <p className="text-gray-300/80 text-sm leading-relaxed line-clamp-3 flex-grow">
+            <p className="text-[#666666] text-sm leading-relaxed line-clamp-3 flex-grow">
               {Description}
             </p>
             
-            <div className="pt-4 flex items-center justify-between mt-auto">
-              {ProjectLink ? (
+            <div className={`pt-4 flex items-center mt-auto ${ProjectLink ? "justify-between" : "justify-end"}`}>
+              {ProjectLink && (
                 <a
-                href={ProjectLink || "#"}
+                  href={ProjectLink}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={handleLiveDemo}
-                  className="inline-flex items-center space-x-2 text-blue-400 hover:text-blue-300 transition-colors duration-200"
+                  className="inline-flex items-center space-x-2 text-[#0a66c2] hover:underline transition-colors duration-200"
                 >
-                  <span className="text-sm font-medium">{t("liveDemo")}</span>
+                  <span className="text-sm font-semibold">{t("liveDemo")}</span>
                   <ExternalLink className="w-4 h-4" />
                 </a>
-              ) : (
-                <span className="text-gray-500 text-sm">{t("demoUnavailable")}</span>
               )}
-              
-     
+
               {id ? (
                 <Link
                   to={`/project/${id}`}
                   onClick={handleDetails}
-                  className="inline-flex items-center space-x-2 px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 text-white/90 transition-all duration-200 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-purple-500/50"
+                  className="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-[#0a66c2] text-white font-semibold transition-colors hover:bg-[#004182]"
                 >
-                  <span className="text-sm font-medium">{t("details")}</span>
+                  <span className="text-sm">{t("details")}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-              ) : (
-                <span className="text-gray-500 text-sm">Details Not Available</span>
-              )}
+              ) : null}
             </div>
           </div>
-          
-          <div className="absolute inset-0 border border-white/0 group-hover:border-purple-500/50 rounded-xl transition-colors duration-300 -z-50"></div>
         </div>
       </div>
     </div>

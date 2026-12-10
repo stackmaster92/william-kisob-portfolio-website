@@ -27,11 +27,11 @@ const generateTimeSlots = () => {
 };
 
 const timeSlots = generateTimeSlots();
-const MEETING_LOCATION = "Toronto, ON, Canada";
+const MEETING_LOCATION = "Randallstown, Maryland, USA";
 
 const AppointmentScheduler = () => {
-  const { t, lang } = useLanguage();
-  const locale = lang === "es" ? "es-AR" : "en-US";
+  const { t } = useLanguage();
+  const locale = "en-US";
   const today = useMemo(() => {
     const date = new Date();
     // If today is a weekend, move to next Monday
@@ -90,10 +90,14 @@ const AppointmentScheduler = () => {
     setBookedSlots(updated);
     localStorage.setItem("bookedAppointments", JSON.stringify(updated));
 
-    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_page3ar";
-    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_hordn1h";
-    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || "99o0MgHfdJvDvUD_A";
-    const organizerEmail = "fernando.g2i.ai@gmail.com";
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+    if (!serviceId || !templateId || !publicKey) {
+      console.error("Appointment email is not configured. Set the EmailJS environment variables.");
+      return;
+    }
+    const organizerEmail = "William.techlogic@gmail.com";
 
     const formattedDate = date.toLocaleDateString("en-US", {
       weekday: "long",
@@ -106,7 +110,7 @@ const AppointmentScheduler = () => {
     try {
       const organizerParams = {
         // appears as sender
-        name: "Fernando Gamba",
+        name: "William Kisob",
         email: organizerEmail,
         // recipient – EmailJS template MUST use {{to_email}} in the “To Email” field
         to_email: organizerEmail,
@@ -148,10 +152,10 @@ const AppointmentScheduler = () => {
           `- Timezone: ${timezoneLabel}\n` +
           `- Location: ${MEETING_LOCATION}\n\n` +
           `Organizer:\n` +
-          `- Name: Fernando Gamba\n` +
+          `- Name: William Kisob\n` +
           `- Email: ${organizerEmail}\n\n` +
           `If you have any questions, feel free to reply to this email.\n\n` +
-          `Best regards,\nFernando Gamba`,
+          `Best regards,\nWilliam Kisob`,
       };
 
       await emailjs.send(serviceId, templateId, clientParams, publicKey);
@@ -207,34 +211,29 @@ const AppointmentScheduler = () => {
     a.getMonth() === b.getMonth() &&
     a.getDate() === b.getDate();
 
-  // Toronto, Canada timezone
+  // Eastern Time — Randallstown, Maryland
   const timezoneLabel = useMemo(() => {
     try {
-      // Create a date formatter for Toronto timezone
-      const torontoFormatter = new Intl.DateTimeFormat("en-US", {
-        timeZone: "America/Toronto",
+      const easternFormatter = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/New_York",
         timeZoneName: "long",
       });
       
-      // Get the timezone name (e.g., "Eastern Standard Time" or "Eastern Daylight Time")
-      const torontoString = torontoFormatter.formatToParts(new Date()).find(part => part.type === "timeZoneName")?.value || "";
+      const easternString = easternFormatter.formatToParts(new Date()).find(part => part.type === "timeZoneName")?.value || "";
       
-      // Calculate offset: Create dates in Toronto and UTC, then compare
       const now = new Date();
-      const torontoTime = new Date(now.toLocaleString("en-US", { timeZone: "America/Toronto" }));
+      const easternTime = new Date(now.toLocaleString("en-US", { timeZone: "America/New_York" }));
       const utcTime = new Date(now.toLocaleString("en-US", { timeZone: "UTC" }));
       
-      // Calculate offset in minutes
-      const offsetMs = torontoTime.getTime() - utcTime.getTime();
+      const offsetMs = easternTime.getTime() - utcTime.getTime();
       const offsetMinutes = Math.round(offsetMs / (1000 * 60));
       const offsetHours = Math.floor(Math.abs(offsetMinutes) / 60);
       const offsetMins = Math.abs(offsetMinutes) % 60;
       const sign = offsetMinutes >= 0 ? "+" : "-";
       
-      return `GMT${sign}${offsetHours.toString().padStart(2, "0")}:${offsetMins.toString().padStart(2, "0")} America/Toronto`;
+      return `GMT${sign}${offsetHours.toString().padStart(2, "0")}:${offsetMins.toString().padStart(2, "0")} ${easternString || "America/New_York"}`;
     } catch {
-      // Fallback
-      return "GMT-05:00 America/Toronto";
+      return "GMT-05:00 America/New_York";
     }
   }, []);
 
@@ -277,9 +276,9 @@ const AppointmentScheduler = () => {
 
     // Build Google Calendar URL
     const clientName = details.fullName || "Client";
-    const eventTitle = encodeURIComponent(`Appointment: ${clientName} with Fernando Gamba`);
-    const organizerEmail = "fernando.g2i.ai@gmail.com";
-    const organizerName = "Fernando Gamba";
+    const eventTitle = encodeURIComponent(`Appointment: ${clientName} with William Kisob`);
+    const organizerEmail = "William.techlogic@gmail.com";
+    const organizerName = "William Kisob";
     
     const eventDetails = encodeURIComponent(
       `30-minute strategy & architecture review session.\n\n` +
@@ -341,16 +340,16 @@ const AppointmentScheduler = () => {
 
   return (
     <section
-      className="mt-16 bg-white/5 backdrop-blur-xl rounded-3xl border border-white/10 shadow-2xl p-6 sm:p-10"
+      className="mt-16 bg-white rounded-3xl border border-[#e0dfdc] shadow-sm p-6 sm:p-10"
       id="Appointment"
     >
       <div className="flex flex-col gap-8 lg:flex-row min-h-[460px]">
         {/* Left: Summary */}
-        <div className="lg:w-1/3 border-b lg:border-b-0 lg:border-r border-white/10 pr-0 lg:pr-8 pb-6 lg:pb-0">
-          <h3 className="text-2xl md:text-3xl font-semibold text-white mb-2">
+        <div className="lg:w-1/3 border-b lg:border-b-0 lg:border-r border-[#e0dfdc] pr-0 lg:pr-8 pb-6 lg:pb-0">
+          <h3 className="text-2xl md:text-3xl font-semibold text-[#191919] mb-2">
             {t("appointmentTitle")}
           </h3>
-          <p className="text-sm text-gray-400 mb-6 pt-[10px]">
+          <p className="text-sm text-[#666666] mb-6 pt-[10px]">
             {t("appointmentBody")}
           </p>
 
@@ -359,7 +358,7 @@ const AppointmentScheduler = () => {
               <span className="block text-xs uppercase tracking-wide text-gray-500">
                 {t("session")}
               </span>
-              <p className="mt-1 text-gray-200 font-medium">
+              <p className="mt-1 text-[#191919] font-medium">
                 {t("sessionValue")}
               </p>
             </div>
@@ -367,8 +366,8 @@ const AppointmentScheduler = () => {
               <span className="block text-xs uppercase tracking-wide text-gray-500">
                 {t("selectedTime")}
               </span>
-              <p className="mt-1 text-gray-200 font-medium flex items-center gap-2">
-                <Clock className="w-4 h-4 text-indigo-400" />
+              <p className="mt-1 text-[#191919] font-medium flex items-center gap-2">
+                <Clock className="w-4 h-4 text-[#0a66c2]" />
                 {selectedTime} {t("onDate")}{" "}
                 {selectedDate.toLocaleDateString(locale, {
                   weekday: "short",
@@ -382,8 +381,8 @@ const AppointmentScheduler = () => {
               <span className="block text-xs uppercase tracking-wide text-gray-500">
                 Time zone
               </span>
-              <p className="mt-1 text-gray-200 font-medium flex items-center gap-2">
-                <Globe2 className="w-4 h-4 text-indigo-400" />
+              <p className="mt-1 text-[#191919] font-medium flex items-center gap-2">
+                <Globe2 className="w-4 h-4 text-[#0a66c2]" />
                 {timezoneLabel}
               </p>
             </div>
@@ -400,17 +399,17 @@ const AppointmentScheduler = () => {
                   <button
                     type="button"
                     onClick={() => handleMonthChange(-1)}
-                    className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-white/10 bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white transition-colors"
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-[#e0dfdc] bg-white text-[#666666] hover:bg-[#e7f3ff] hover:text-[#0a66c2] transition-colors"
                   >
                     <ChevronLeft className="w-4 h-4" />
                   </button>
-                  <span className="text-sm font-medium text-gray-100 min-w-[140px] text-center">
+                  <span className="text-sm font-medium text-[#191919] min-w-[140px] text-center">
                     {monthLabel}
                   </span>
                   <button
                     type="button"
                     onClick={() => handleMonthChange(1)}
-                    className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-white/10 bg-white/5 text-gray-300 hover:bg-white/10 hover:text-white transition-colors"
+                    className="inline-flex items-center justify-center w-8 h-8 rounded-full border border-[#e0dfdc] bg-white text-[#666666] hover:bg-[#e7f3ff] hover:text-[#0a66c2] transition-colors"
                   >
                     <ChevronRight className="w-4 h-4" />
                   </button>
@@ -426,7 +425,7 @@ const AppointmentScheduler = () => {
                       <span className="text-xs uppercase tracking-wide text-gray-500">
                         {t("selectDate")}
                       </span>
-                      <span className="text-sm text-gray-400 mt-0.5">
+                      <span className="text-sm text-[#666666] mt-0.5">
                         {t("chooseSlot")}
                       </span>
                     </div>
@@ -461,10 +460,10 @@ const AppointmentScheduler = () => {
                           className={[
                             "w-9 h-9 rounded-full text-sm flex items-center justify-center transition-all",
                             disabled
-                              ? "text-gray-600 cursor-not-allowed bg-white/5"
+                              ? "text-[#666666] cursor-not-allowed bg-[#f3f2ef]"
                               : selected
-                              ? "bg-indigo-500 text-white shadow-lg shadow-indigo-500/40"
-                              : "bg-white/5 text-gray-200 hover:bg-indigo-500/20 hover:text-white",
+                              ? "bg-[#0a66c2] text-white"
+                              : "bg-white text-[#191919] border border-[#e0dfdc] hover:bg-[#e7f3ff] hover:text-[#0a66c2]",
                           ].join(" ")}
                         >
                           {date.getDate()}
@@ -494,10 +493,10 @@ const AppointmentScheduler = () => {
                         className={[
                           "px-4 py-2 rounded-xl border text-sm font-medium flex items-center justify-center gap-2 transition-all",
                           booked
-                            ? "bg-gray-700/30 text-gray-500 border-gray-700/50 cursor-not-allowed opacity-50"
+                            ? "bg-[#f3f2ef] text-[#666666] border-[#e0dfdc] cursor-not-allowed opacity-60"
                             : selected
-                            ? "bg-indigo-500 text-white border-indigo-400 shadow-lg shadow-indigo-500/40"
-                            : "bg-white/5 text-gray-200 border-white/10 hover:bg-indigo-500/10 hover:border-indigo-400/70",
+                            ? "bg-[#0a66c2] text-white border-[#0a66c2]"
+                            : "bg-white text-[#191919] border border-[#e0dfdc] hover:bg-[#e7f3ff] hover:border-[#0a66c2]",
                         ].join(" ")}
                         title={booked ? "This time slot is already booked" : ""}
                       >
@@ -512,7 +511,7 @@ const AppointmentScheduler = () => {
                 <button
                   type="button"
                   onClick={() => setStep("details")}
-                  className="mt-4 inline-flex items-center justify-center px-4 py-3 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#a855f5] text-white text-sm font-semibold shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-[1.01] active:scale-[0.99] transition-all"
+                  className="mt-4 inline-flex items-center justify-center px-4 py-3 rounded-xl bg-[#0a66c2] text-white hover:bg-[#004182] text-sm font-semibold shadow-sm hover:scale-[1.01] active:scale-[0.99] transition-all"
                 >
                   {t("continue")}
                 </button>
@@ -526,14 +525,14 @@ const AppointmentScheduler = () => {
                   <span className="text-xs uppercase tracking-wide text-gray-500">
                     {t("enterDetails")}
                   </span>
-                  <span className="text-sm text-gray-400">
+                  <span className="text-sm text-[#666666]">
                     {t("enterDetailsHint")}
                   </span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setStep("select")}
-                  className="text-sm text-gray-400 hover:text-white transition-colors"
+                  className="text-sm text-[#666666] hover:text-[#0a66c2] transition-colors"
                 >
                   ← {t("back")}
                 </button>
@@ -541,7 +540,7 @@ const AppointmentScheduler = () => {
 
               <div className="space-y-4">
                 <div className="relative">
-                  <User className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
+                  <User className="absolute left-3 top-3 w-4 h-4 text-[#666666]" />
                   <input
                     type="text"
                     value={details.fullName}
@@ -549,12 +548,12 @@ const AppointmentScheduler = () => {
                       setDetails((prev) => ({ ...prev, fullName: e.target.value }))
                     }
                     placeholder={t("fullName")}
-                    className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                    className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white border border-[#e0dfdc] text-sm text-[#191919] placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#0a66c2]/30"
                   />
                 </div>
 
                 <div className="relative">
-                  <Mail className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
+                  <Mail className="absolute left-3 top-3 w-4 h-4 text-[#666666]" />
                   <input
                     type="email"
                     value={details.email}
@@ -562,12 +561,12 @@ const AppointmentScheduler = () => {
                       setDetails((prev) => ({ ...prev, email: e.target.value }))
                     }
                     placeholder={t("emailRequired")}
-                    className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                    className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white border border-[#e0dfdc] text-sm text-[#191919] placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#0a66c2]/30"
                   />
                 </div>
 
                 <div className="relative">
-                  <Phone className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
+                  <Phone className="absolute left-3 top-3 w-4 h-4 text-[#666666]" />
                   <input
                     type="tel"
                     value={details.phone}
@@ -575,12 +574,12 @@ const AppointmentScheduler = () => {
                       setDetails((prev) => ({ ...prev, phone: e.target.value }))
                     }
                     placeholder={t("phoneOptional")}
-                    className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40"
+                    className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white border border-[#e0dfdc] text-sm text-[#191919] placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#0a66c2]/30"
                   />
                 </div>
 
                 <div className="relative">
-                  <MessageSquare className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
+                  <MessageSquare className="absolute left-3 top-3 w-4 h-4 text-[#666666]" />
                   <textarea
                     rows={4}
                     value={details.message}
@@ -588,14 +587,14 @@ const AppointmentScheduler = () => {
                       setDetails((prev) => ({ ...prev, message: e.target.value }))
                     }
                     placeholder={t("meetingAbout")}
-                    className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-sm text-gray-100 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 resize-none"
+                    className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white border border-[#e0dfdc] text-sm text-[#191919] placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-[#0a66c2]/30 resize-none"
                   />
                 </div>
 
-                <label className="flex items-start gap-2 text-[11px] text-gray-400">
+                <label className="flex items-start gap-2 text-[11px] text-[#666666]">
                   <input
                     type="checkbox"
-                    className="mt-[3px] h-3 w-3 rounded border border-white/20 bg-white/5"
+                    className="mt-[3px] h-3 w-3 rounded border border-[#e0dfdc] bg-white"
                     checked={details.consent}
                     onChange={(e) =>
                       setDetails((prev) => ({ ...prev, consent: e.target.checked }))
@@ -610,7 +609,7 @@ const AppointmentScheduler = () => {
               <button
                 type="button"
                 onClick={handleConfirmAppointment}
-                className="mt-2 inline-flex items-center justify-center px-4 py-3 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white text-sm font-semibold shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-[1.01] active:scale-[0.99] transition-all"
+                className="mt-2 inline-flex items-center justify-center px-4 py-3 rounded-xl bg-[#0a66c2] text-white hover:bg-[#004182] text-sm font-semibold shadow-sm hover:scale-[1.01] active:scale-[0.99] transition-all"
               >
                 {t("scheduleMeeting")}
               </button>
@@ -622,24 +621,24 @@ const AppointmentScheduler = () => {
           ) : (
             <div className="flex flex-col items-center text-center gap-8 w-full min-h-[360px]">
               <div className="flex flex-col items-center gap-3">
-                <div className="w-14 h-14 rounded-full bg-indigo-500/10 flex items-center justify-center">
-                  <Clock className="w-7 h-7 text-indigo-400" />
+                <div className="w-14 h-14 rounded-full bg-[#e7f3ff] flex items-center justify-center">
+                  <Clock className="w-7 h-7 text-[#0a66c2]" />
                 </div>
-                <h4 className="text-xl md:text-2xl font-semibold text-white">
+                <h4 className="text-xl md:text-2xl font-semibold text-[#191919]">
                   {t("meetingScheduled")}
                 </h4>
-                <p className="text-sm text-gray-400 max-w-xl">
+                <p className="text-sm text-[#666666] max-w-xl">
                   {t("meetingThanks")}
                 </p>
               </div>
 
-              <div className="w-full max-w-xl bg-white/5 border border-white/10 rounded-2xl px-6 py-5 text-left space-y-2 text-sm text-gray-200">
+              <div className="w-full max-w-xl bg-[#f3f2ef] border border-[#e0dfdc] rounded-2xl px-6 py-5 text-left space-y-2 text-sm text-[#191919]">
                 <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-indigo-400" />
+                  <Clock className="w-4 h-4 text-[#0a66c2]" />
                   <span>{t("sessionValue")}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-indigo-400" />
+                  <Clock className="w-4 h-4 text-[#0a66c2]" />
                   <span>
                     {selectedTime} –{" "}
                     {selectedDate.toLocaleTimeString(locale, {
@@ -656,11 +655,11 @@ const AppointmentScheduler = () => {
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Globe2 className="w-4 h-4 text-indigo-400" />
+                  <Globe2 className="w-4 h-4 text-[#0a66c2]" />
                   <span>{MEETING_LOCATION}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Globe2 className="w-4 h-4 text-indigo-400" />
+                  <Globe2 className="w-4 h-4 text-[#0a66c2]" />
                   <span>{timezoneLabel}</span>
                 </div>
               </div>
@@ -683,7 +682,7 @@ const AppointmentScheduler = () => {
                     });
                   }
                 }}
-                className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white text-sm font-semibold shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-[1.02] active:scale-[0.98] transition-all"
+                className="px-6 py-3 rounded-xl bg-[#0a66c2] text-white hover:bg-[#004182] text-sm font-semibold shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all"
               >
                 {t("addCalendar")}
               </button>

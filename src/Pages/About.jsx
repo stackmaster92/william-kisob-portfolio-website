@@ -1,43 +1,34 @@
 ﻿import React, { useEffect, memo, useMemo, useState, useRef } from "react"
-import { FileText, Code, Award, Globe, ArrowUpRight, Sparkles, UserCheck, ChevronDown, ChevronUp, Briefcase, Building2, Calendar, CheckCircle2, TrendingUp, Zap, MapPin, ChevronLeft, ChevronRight, X, Database, Server, Cloud, Target, Layers, Monitor, Network, Brain, Settings } from "lucide-react"
+import { FileText, Code, Globe, ArrowUpRight, ChevronDown, Briefcase, Building2, Calendar, CheckCircle2, TrendingUp, Zap, MapPin, ChevronLeft, ChevronRight, Server, Cloud, Target, Layers, Monitor, Brain } from "lucide-react"
 import AOS from 'aos'
 import 'aos/dist/aos.css'
-import aakScience from "../images/companies/AAK Science.png"
 import druidLearning from "../images/companies/Druid Learning.png"
-import worldsource from "../images/companies/Worldsource Wealth Management.png"
-import ehsLeaders from "../images/companies/EHS Leaders.png"
-import voilaVoice from "../images/companies/VoilaVoice.png"
 import gravitate from "../images/companies/Gravitate.png"
-import ashleighBurwood from "../images/companies/Ashleigh & Burwood.png"
-import bandOfCoders from "../images/companies/Band of Coders.png"
-import gappGroup from "../images/companies/Gapp Group.png"
-import santex from "../images/companies/Santex.png"
-import xoor from "../images/companies/Xoor.png"
-import accelOne from "../images/companies/AccelOne.png"
-import unitedVirtualities from "../images/companies/United Virtualities.png"
-import headsUp from "../images/companies/HeadsUp Marketing.png"
-import upwork from "../images/companies/Upwork.png"
-import { certificates as certificateList } from "../data/certificates"
+import outlier from "../images/companies/Outlier.png"
+import chattermill from "../images/companies/Chattermill.png"
+import epam from "../images/companies/EPAM.jpg"
+import prosa from "../images/companies/Prosa.svg"
+import databricks from "../images/companies/Databricks.svg"
+import amazon from "../images/companies/Amazon.svg"
+import globant from "../images/companies/Globant.svg"
+import { projects as projectList } from "../data/projects"
+import { certificates } from "../data/certificates"
 import { useLanguage } from "../i18n/LanguageContext"
-import { highlights, competencies, experienceEs } from "../i18n/translations"
+import { highlights, competencies } from "../i18n/translations"
 
 const companyImages = {
-  "AAK Science": aakScience,
   "Druid Learning": druidLearning,
-  "Worldsource Wealth Management": worldsource,
-  "EHS Leaders": ehsLeaders,
-  "VoilaVoice": voilaVoice,
+  "Outlier (Scale AI)": outlier,
   "Gravitate": gravitate,
-  "Ashleigh & Burwood": ashleighBurwood,
-  "Band of Coders": bandOfCoders,
-  "Gapp Group": gappGroup,
-  "Santex": santex,
-  "Xoor": xoor,
-  "AccelOne": accelOne,
-  "United Virtualities": unitedVirtualities,
-  "HeadsUp Marketing": headsUp,
-  "Upwork": upwork,
+  "Prosa.ai": prosa,
+  "Databricks": databricks,
+  "Amazon": amazon,
+  "Chattermill": chattermill,
+  "EPAM Systems": epam,
+  "Globant": globant,
 }
+
+const logoCompanies = new Set(["Prosa.ai", "Databricks", "Amazon", "Globant"])
 
 // Memoized Components
 const Header = memo(() => {
@@ -46,82 +37,40 @@ const Header = memo(() => {
   <div className="text-left lg:mb-8 mb-2">
     <div className="relative group" data-aos="zoom-in-up" data-aos-duration="600">
       <h2 className="text-xl md:text-2xl font-bold flex items-center gap-2 w-full">
-        <span className="text-[#a78bfa]">01.</span>
-        <span className="text-[#a855f7]">{t("aboutMe")}</span>
-        <span className="h-[1px] flex-1 bg-gradient-to-r from-[#a855f7]/60 to-transparent ml-2"></span>
+        <span className="text-[#0a66c2]">01.</span>
+        <span className="text-[#0a66c2]">{t("aboutMe")}</span>
+        <span className="h-[1px] flex-1 bg-gradient-to-r from-[#0a66c2]/60 to-transparent ml-2"></span>
       </h2>
     </div>
-    <p 
-      className="mt-2 text-gray-400 max-w-2xl text-base sm:text-lg flex items-center gap-2"
-      data-aos="zoom-in-up"
-      data-aos-duration="800"
-    >
-      <Sparkles className="w-5 h-5 text-purple-400" />
+    <p className="mt-3 max-w-2xl text-sm text-[#666666] sm:text-base">
       {t("aboutTagline")}
-      <Sparkles className="w-5 h-5 text-purple-400" />
     </p>
   </div>
   );
 });
 
 const ProfileImage = memo(() => (
-  <div className="flex justify-end items-center sm:p-12 sm:py-0 sm:pb-0 p-0 py-2 pb-2">
-    <div 
-      className="relative group" 
-      data-aos="fade-up"
-      data-aos-duration="1000"
-    >
-      {/* Optimized gradient backgrounds with reduced complexity for mobile */}
-      <div className="absolute -inset-6 opacity-[25%] z-0 hidden sm:block">
-        <div className="absolute inset-0 bg-gradient-to-r from-violet-600 via-indigo-500 to-purple-600 rounded-full blur-2xl animate-spin-slower" />
-        <div className="absolute inset-0 bg-gradient-to-l from-fuchsia-500 via-rose-500 to-pink-600 rounded-full blur-2xl animate-pulse-slow opacity-50" />
-        <div className="absolute inset-0 bg-gradient-to-t from-blue-600 via-cyan-500 to-teal-400 rounded-full blur-2xl animate-float opacity-50" />
-      </div>
-
-      <div className="relative">
-        <div className="w-72 h-72 sm:w-80 sm:h-80 rounded-full overflow-hidden shadow-[0_0_40px_rgba(120,119,198,0.3)] transform transition-all duration-700 group-hover:scale-105">
-          <div className="absolute inset-0 border-4 border-white/20 rounded-full z-20 transition-all duration-700 group-hover:border-white/40 group-hover:scale-105" />
-          
-          {/* Optimized overlay effects - disabled on mobile */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-black/40 z-10 transition-opacity duration-700 group-hover:opacity-0 hidden sm:block" />
-          <div className="absolute inset-0 bg-gradient-to-t from-purple-500/20 via-transparent to-blue-500/20 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-700 hidden sm:block" />
-          
-          <img
-            src="/photo.jpg"
-            alt="Fernando Gamba - Senior AI and Software Engineer"
-            className="w-full h-full object-cover object-[center_28%] transition-all duration-700 group-hover:scale-110 group-hover:rotate-2"
-            loading="lazy"
-            onError={(e) => {
-              // Fallback if photo.jpg doesn't exist, try Photo.png
-              if (e.target.src !== '/Photo.png') {
-                e.target.src = '/Photo.png';
-              }
-            }}
-          />
-
-          {/* Advanced hover effects - desktop only */}
-          <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-all duration-700 z-20 hidden sm:block">
-            <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-white/20 to-transparent transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
-            <div className="absolute inset-0 bg-gradient-to-bl from-transparent via-white/10 to-transparent transform translate-y-full group-hover:-translate-y-full transition-transform duration-1000 delay-100" />
-            <div className="absolute inset-0 rounded-full border-8 border-white/10 scale-0 group-hover:scale-100 transition-transform duration-700 animate-pulse-slow" />
-          </div>
-        </div>
-      </div>
-    </div>
+  <div className="flex justify-center lg:justify-end">
+    <img
+      src="/photo.jpg"
+      alt="William Mokom Kisob Jr. - Senior AI and Software Engineer"
+      className="h-80 w-72 rounded-2xl border border-[#e0dfdc] object-cover object-[center_18%] sm:h-96 sm:w-80"
+      loading="lazy"
+    />
   </div>
 ));
 
 const StatCard = memo(({ icon: Icon, color, value, label, description, animation }) => (
   <div data-aos={animation} data-aos-duration={1300} className="relative group">
-    <div className="relative z-10 bg-gray-900/50 backdrop-blur-lg rounded-2xl p-6 border border-white/10 overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl h-full flex flex-col justify-between">
+    <div className="relative z-10 rounded-2xl border border-[#e0dfdc] bg-[#ffffff] p-6 h-full flex flex-col justify-between">
       <div className={`absolute -z-10 inset-0 bg-gradient-to-br ${color} opacity-10 group-hover:opacity-20 transition-opacity duration-300`}></div>
       
       <div className="flex items-center justify-between mb-4">
-        <div className="w-16 h-16 rounded-full flex items-center justify-center bg-white/10 transition-transform group-hover:rotate-6">
-          <Icon className="w-8 h-8 text-white" />
+        <div className="w-12 h-12 rounded-full flex items-center justify-center bg-[#e7f3ff]">
+          <Icon className="w-8 h-8 text-[#0a66c2]" />
         </div>
         <span 
-          className="text-4xl font-bold text-white"
+          className="text-4xl font-bold text-[#191919]"
           data-aos="fade-up-left"
           data-aos-duration="1500"
           data-aos-anchor-placement="top-bottom"
@@ -132,7 +81,7 @@ const StatCard = memo(({ icon: Icon, color, value, label, description, animation
 
       <div>
         <p 
-          className="text-sm uppercase tracking-wider text-gray-300 mb-2"
+          className="text-sm uppercase tracking-wider text-[#666666] mb-2"
           data-aos="fade-up"
           data-aos-duration="800"
           data-aos-anchor-placement="top-bottom"
@@ -141,14 +90,14 @@ const StatCard = memo(({ icon: Icon, color, value, label, description, animation
         </p>
         <div className="flex items-center justify-between">
           <p 
-            className="text-xs text-gray-400"
+            className="text-xs text-[#666666]"
             data-aos="fade-up"
             data-aos-duration="1000"
             data-aos-anchor-placement="top-bottom"
           >
             {description}
           </p>
-          <ArrowUpRight className="w-4 h-4 text-white/50 group-hover:text-white transition-colors" />
+          <ArrowUpRight className="w-4 h-4 text-[#0a66c2] group-hover:text-[#004182] transition-colors" />
         </div>
       </div>
     </div>
@@ -172,24 +121,24 @@ const ExperienceItem = memo(({ title, company, period, achievements, index, isOp
 
   return (
     <div 
-      className="group relative bg-gradient-to-br from-white/5 via-white/5 to-white/3 backdrop-blur-xl rounded-2xl border border-white/10 hover:border-indigo-500/30 transition-all duration-300 overflow-hidden shadow-lg hover:shadow-xl hover:shadow-indigo-500/10"
+      className="group relative bg-gradient-to-br from-white via-white to-white backdrop-blur-xl rounded-2xl border border-[#e0dfdc] hover:border-[#0a66c2]/30 transition-all duration-300 overflow-hidden shadow-lg hover:shadow-xl hover:shadow-sm"
       data-aos="fade-up"
       data-aos-duration={`${1200 + (index * 100)}`}
     >
       {/* Gradient overlay on hover */}
-      <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/0 via-purple-500/0 to-pink-500/0 group-hover:from-indigo-500/5 group-hover:via-purple-500/5 group-hover:to-pink-500/5 transition-all duration-300"></div>
+      <div className="absolute inset-0 bg-gradient-to-br from-[#0a66c2]/0 via-[#0a66c2]/0 to-[#0a66c2]/0 group-hover:from-[#0a66c2]/5 group-hover:via-[#0a66c2]/5 group-hover:to-[#0a66c2]/5 transition-all duration-300"></div>
       
       {/* Left border accent */}
-      <div className={`absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-indigo-500 to-purple-500 transition-all duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 group-hover:opacity-50'}`}></div>
+      <div className={`absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#0a66c2] to-[#004182] transition-all duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 group-hover:opacity-50'}`}></div>
       
       <button
         onClick={onToggle}
-        className="w-full p-5 sm:p-6 flex items-center justify-between text-left hover:bg-white/5 transition-all duration-300 relative z-10"
+        className="w-full p-5 sm:p-6 flex items-center justify-between text-left hover:bg-[#f3f2ef] transition-all duration-300 relative z-10"
       >
         <div className="flex items-start gap-4 flex-1 min-w-0">
           {/* Icon */}
           <div className="flex-shrink-0 mt-1">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500/20 to-purple-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 group-hover:scale-110 transition-transform duration-300">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#e7f3ff] to-[#e7f3ff] border border-[#0a66c2]/30 flex items-center justify-center text-[#0a66c2] group-hover:scale-110 transition-transform duration-300">
               {getIcon()}
             </div>
           </div>
@@ -198,11 +147,11 @@ const ExperienceItem = memo(({ title, company, period, achievements, index, isOp
           <div className="flex-1 min-w-0">
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
               <div className="flex-1 min-w-0">
-                <h4 className="text-lg sm:text-xl font-bold text-white mb-1.5 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-indigo-400 group-hover:to-purple-400 transition-all duration-300">
+                <h4 className="text-lg sm:text-xl font-semibold text-[#191919] mb-1.5 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-[#0a66c2] group-hover:to-[#004182] transition-all duration-300">
                   {title}
                 </h4>
                 <div className="flex items-center gap-2 flex-wrap">
-                  <div className="flex items-center gap-1.5 text-indigo-400">
+                  <div className="flex items-center gap-1.5 text-[#0a66c2]">
                     <Building2 className="w-4 h-4" />
                     <p className="text-sm font-medium">{company}</p>
                   </div>
@@ -211,9 +160,9 @@ const ExperienceItem = memo(({ title, company, period, achievements, index, isOp
               
               {/* Period Badge */}
               <div className="flex items-center gap-2 flex-shrink-0">
-                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-500/10 border border-indigo-500/20">
-                  <Calendar className="w-3.5 h-3.5 text-indigo-400" />
-                  <span className="text-xs font-medium text-indigo-300 whitespace-nowrap">{period}</span>
+                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#e7f3ff] border border-[#0a66c2]/20">
+                  <Calendar className="w-3.5 h-3.5 text-[#0a66c2]" />
+                  <span className="text-xs font-medium text-[#0a66c2] whitespace-nowrap">{period}</span>
                 </div>
               </div>
             </div>
@@ -222,8 +171,8 @@ const ExperienceItem = memo(({ title, company, period, achievements, index, isOp
         
         {/* Chevron Icon */}
         <div className="ml-4 flex-shrink-0">
-          <div className={`w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center transition-all duration-300 ${isOpen ? 'rotate-180 bg-indigo-500/10 border-indigo-500/20' : 'group-hover:bg-white/10'}`}>
-            <ChevronDown className={`w-5 h-5 transition-colors duration-300 ${isOpen ? 'text-indigo-400' : 'text-gray-400'}`} />
+          <div className={`w-10 h-10 rounded-lg bg-[#f3f2ef] border border-[#e0dfdc] flex items-center justify-center transition-all duration-300 ${isOpen ? 'rotate-180 bg-[#e7f3ff] border-[#0a66c2]/20' : 'group-hover:bg-[#e7f3ff]'}`}>
+            <ChevronDown className={`w-5 h-5 transition-colors duration-300 ${isOpen ? 'text-[#0a66c2]' : 'text-[#666666]'}`} />
           </div>
         </div>
       </button>
@@ -232,20 +181,20 @@ const ExperienceItem = memo(({ title, company, period, achievements, index, isOp
       {isOpen && (
         <div 
           data-expanded-content
-          className="px-5 sm:px-6 pb-5 sm:pb-6 pt-0 border-t border-white/10 relative z-10 animate-in slide-in-from-top-2 duration-300"
+          className="px-5 sm:px-6 pb-5 sm:pb-6 pt-0 border-t border-[#e0dfdc] relative z-10 animate-in slide-in-from-top-2 duration-300"
         >
           <div className="mt-4 flex flex-col h-full">
             <div className="flex items-center gap-2 mb-5 flex-shrink-0">
-              <TrendingUp className="w-4 h-4 text-purple-400" />
-              <h5 className="text-sm font-semibold text-gray-300 uppercase tracking-wide">{t("keyAchievements")}</h5>
+              <TrendingUp className="w-4 h-4 text-[#0a66c2]" />
+              <h5 className="text-sm font-semibold text-[#666666] uppercase tracking-wide">{t("keyAchievements")}</h5>
             </div>
             <ul className="space-y-3 flex-1">
               {achievements.map((achievement, idx) => (
                 <li key={idx} className="flex items-start gap-3 group/item">
                   <div className="flex-shrink-0 mt-1">
-                    <CheckCircle2 className="w-5 h-5 text-indigo-400/70 group-hover/item:text-indigo-400 transition-colors duration-200" />
+                    <CheckCircle2 className="w-5 h-5 text-[#0a66c2] group-hover/item:text-[#0a66c2] transition-colors duration-200" />
                   </div>
-                  <p className="text-gray-300 text-sm leading-relaxed flex-1 group-hover/item:text-gray-200 transition-colors duration-200">
+                  <p className="text-[#666666] text-sm leading-relaxed flex-1 group-hover/item:text-[#191919] transition-colors duration-200">
                     {achievement}
                   </p>
                 </li>
@@ -313,14 +262,14 @@ const ImageCarousel = memo(({ images, currentIndex, onNext, onPrevious, onDotCli
         <>
           <button
             onClick={onPrevious}
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white transition-all duration-300 hover:scale-110"
+            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-sm border border-[#e0dfdc] flex items-center justify-center text-white transition-all duration-300 hover:scale-110"
             aria-label="Previous image"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
           <button
             onClick={onNext}
-            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white transition-all duration-300 hover:scale-110"
+            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-sm border border-[#e0dfdc] flex items-center justify-center text-white transition-all duration-300 hover:scale-110"
             aria-label="Next image"
           >
             <ChevronRight className="w-5 h-5" />
@@ -337,7 +286,7 @@ const ImageCarousel = memo(({ images, currentIndex, onNext, onPrevious, onDotCli
               onClick={() => onDotClick(index)}
               className={`w-2 h-2 rounded-full transition-all duration-300 ${
                 index === currentIndex 
-                  ? 'bg-indigo-400 w-8' 
+                  ? 'bg-[#0a66c2] w-8' 
                   : 'bg-white/40 hover:bg-white/60'
               }`}
               aria-label={`Go to image ${index + 1}`}
@@ -356,7 +305,7 @@ const ExperienceDetailCard = memo(({ experience, position }) => {
 
   return (
     <div 
-      className="w-[700px] max-w-[90vw] bg-[#030014] backdrop-blur-xl rounded-xl border border-white/30 shadow-2xl p-6 animate-card-enter"
+      className="w-[700px] max-w-[90vw] bg-white rounded-xl border border-[#e0dfdc] shadow-2xl p-6 animate-card-enter"
             style={{
         position: 'fixed',
         top: position?.top || '50%',
@@ -366,33 +315,33 @@ const ExperienceDetailCard = memo(({ experience, position }) => {
         zIndex: 50,
         maxHeight: '80vh',
         overflowY: 'auto',
-        boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1)'
+        boxShadow: '0 12px 32px rgba(0, 0, 0, 0.12)'
       }}
       onMouseEnter={(e) => e.stopPropagation()}
     >
       {/* Header */}
-      <div className="mb-4 pb-4 border-b border-white/10">
+      <div className="mb-4 pb-4 border-b border-[#e0dfdc]">
         <div className="flex items-start justify-between gap-4 mb-3">
           <div className="flex-1">
-            <h3 className="text-xl font-bold text-white mb-2">
+            <h3 className="text-xl font-semibold text-[#191919] mb-2">
                 {experience.title}
               </h3>
             <div className="flex items-center gap-2">
-              <Building2 className="w-4 h-4 text-[#a855f7]/60" />
-              <p className="text-sm font-semibold text-gray-300">
+              <Building2 className="w-4 h-4 text-[#0a66c2]/60" />
+              <p className="text-sm font-semibold text-[#666666]">
                 {experience.company}
               </p>
             </div>
             {experience.location && (
-              <p className="text-xs text-gray-400 mt-1.5 flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#a855f7]/70" />
+              <p className="text-xs text-[#666666] mt-1.5 flex items-center gap-1.5">
+                <MapPin className="w-3.5 h-3.5 text-[#0a66c2]/70" />
                 {experience.location}
               </p>
             )}
           </div>
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#a855f7]/20 border border-[#a855f7]/30 flex-shrink-0">
-            <Calendar className="w-3.5 h-3.5 text-[#a855f7]" />
-            <span className="text-xs font-semibold text-[#a855f7] whitespace-nowrap">{experience.period}</span>
+          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#e7f3ff] border border-[#0a66c2]/20 flex-shrink-0">
+            <Calendar className="w-3.5 h-3.5 text-[#0a66c2]" />
+            <span className="text-xs font-semibold text-[#0a66c2] whitespace-nowrap">{experience.period}</span>
           </div>
             </div>
           </div>
@@ -400,16 +349,16 @@ const ExperienceDetailCard = memo(({ experience, position }) => {
       {/* Achievements Section */}
       <div className="mb-4">
         <div className="flex items-center gap-2 mb-3">
-          <TrendingUp className="w-4 h-4 text-[#a855f7]" />
-              <h4 className="text-xs font-semibold text-gray-200 uppercase tracking-wide">{t("keyAchievements")}</h4>
+          <TrendingUp className="w-4 h-4 text-[#0a66c2]" />
+              <h4 className="text-xs font-semibold text-[#191919] uppercase tracking-wide">{t("keyAchievements")}</h4>
             </div>
         <ul className="space-y-2.5 max-h-[300px] overflow-y-auto custom-scrollbar">
               {experience.achievements.map((achievement, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 group/item p-2 rounded-lg hover:bg-white/5 transition-colors duration-200">
+                <li key={idx} className="flex items-start gap-2.5 group/item p-2 rounded-lg hover:bg-[#f3f2ef] transition-colors duration-200">
                   <div className="flex-shrink-0 mt-0.5">
-                <CheckCircle2 className="w-4 h-4 text-[#a855f7] group-hover/item:text-[#a855f7] transition-colors duration-200" />
+                <CheckCircle2 className="w-4 h-4 text-[#0a66c2] group-hover/item:text-[#0a66c2] transition-colors duration-200" />
                   </div>
-              <p className="text-sm text-gray-300 leading-relaxed flex-1 group-hover/item:text-white transition-colors duration-200">
+              <p className="text-sm text-[#666666] leading-relaxed flex-1 group-hover/item:text-[#191919] transition-colors duration-200">
                     {achievement}
                   </p>
                 </li>
@@ -419,16 +368,16 @@ const ExperienceDetailCard = memo(({ experience, position }) => {
 
       {/* Tech Stack Section */}
           {experience.techStack && experience.techStack.length > 0 && (
-        <div className="pt-4 border-t border-white/10">
+        <div className="pt-4 border-t border-[#e0dfdc]">
               <div className="flex items-center gap-2 mb-3">
-            <Code className="w-4 h-4 text-[#a855f7]" />
-                <h4 className="text-xs font-semibold text-gray-200 uppercase tracking-wide">{t("techStack")}</h4>
+            <Code className="w-4 h-4 text-[#0a66c2]" />
+                <h4 className="text-xs font-semibold text-[#191919] uppercase tracking-wide">{t("techStack")}</h4>
               </div>
               <div className="flex flex-wrap gap-2">
                 {experience.techStack.map((tech, idx) => (
                   <span
                     key={idx}
-                className="px-2.5 py-1 rounded-md bg-[#a855f7]/20 border border-[#a855f7]/30 text-xs text-[#a855f7] font-medium backdrop-blur-sm"
+                className="px-2.5 py-1 rounded-full bg-[#e7f3ff] text-xs text-[#0a66c2] font-medium"
                   >
                     {tech}
                   </span>
@@ -457,27 +406,27 @@ const TimelineItem = memo(({ experience, index, onMouseEnter, onMouseLeave, isLa
     const company = experience.company.toLowerCase();
     
     if (title.includes('qa') || title.includes('quality')) {
-      return <CheckCircle2 className="w-7 h-7 text-[#a855f7]" />;
+      return <CheckCircle2 className="w-7 h-7 text-[#0a66c2]" />;
     }
     if (title.includes('ai') || title.includes('data engineer')) {
-      return <Brain className="w-7 h-7 text-[#a855f7]" />;
+      return <Brain className="w-7 h-7 text-[#0a66c2]" />;
     }
     if (title.includes('cloud') || title.includes('infrastructure')) {
-      return <Cloud className="w-7 h-7 text-[#a855f7]" />;
+      return <Cloud className="w-7 h-7 text-[#0a66c2]" />;
     }
     if (title.includes('project') || title.includes('lead')) {
-      return <Target className="w-7 h-7 text-[#a855f7]" />;
+      return <Target className="w-7 h-7 text-[#0a66c2]" />;
     }
     if (title.includes('full-stack') || title.includes('full stack') || title.includes('e-commerce')) {
-      return <Layers className="w-7 h-7 text-[#a855f7]" />;
+      return <Layers className="w-7 h-7 text-[#0a66c2]" />;
     }
     if (title.includes('backend')) {
-      return <Server className="w-7 h-7 text-[#a855f7]" />;
+      return <Server className="w-7 h-7 text-[#0a66c2]" />;
     }
     if (title.includes('freelance') || title.includes('web developer')) {
-      return <Monitor className="w-7 h-7 text-[#a855f7]" />;
+      return <Monitor className="w-7 h-7 text-[#0a66c2]" />;
     }
-    return <Briefcase className="w-7 h-7 text-[#a855f7]" />;
+    return <Briefcase className="w-7 h-7 text-[#0a66c2]" />;
   };
 
   return (
@@ -486,31 +435,31 @@ const TimelineItem = memo(({ experience, index, onMouseEnter, onMouseLeave, isLa
       {!isLast && (
         <div className="absolute left-1/2 top-16 bottom-0 transform -translate-x-1/2 z-0">
           {/* Glow effect */}
-          <div className="absolute left-1/2 top-0 bottom-0 w-[4px] -translate-x-1/2 bg-gradient-to-b from-[#a855f7]/20 via-[#a855f7]/15 to-transparent blur-sm"></div>
+          <div className="absolute left-1/2 top-0 bottom-0 w-[4px] -translate-x-1/2 bg-gradient-to-b from-[#0a66c2]/20 via-[#0a66c2]/15 to-transparent blur-sm"></div>
           {/* Main line */}
-          <div className="absolute left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 bg-gradient-to-b from-[#a855f7]/70 via-[#a855f7]/60 to-[#a855f7]/40"></div>
+          <div className="absolute left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 bg-gradient-to-b from-[#0a66c2]/70 via-[#0a66c2]/60 to-[#0a66c2]/40"></div>
           {/* Inner highlight */}
-          <div className="absolute left-1/2 top-0 bottom-0 w-[1px] -translate-x-1/2 bg-gradient-to-b from-white/30 via-[#a855f7]/50 to-transparent"></div>
+          <div className="absolute left-1/2 top-0 bottom-0 w-[1px] -translate-x-1/2 bg-gradient-to-b from-white/30 via-[#0a66c2]/50 to-transparent"></div>
         </div>
       )}
       
       {/* Company Image - Rectangular image centered on timeline */}
       <div className="absolute left-1/2 top-2 transform -translate-x-1/2 z-10 w-36 h-20 flex items-center justify-center">
         {/* Outer glow */}
-        <div className="absolute inset-0 rounded-lg bg-[#a855f7]/20 blur-md"></div>
+        <div className="absolute inset-0 rounded-lg bg-[#0a66c2]/20 blur-md"></div>
         {/* Shadow ring */}
-        <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-[#a855f7]/30 to-[#6366f1]/20 shadow-[0_0_20px_rgba(168,85,247,0.3)]"></div>
+        <div className="absolute inset-0 rounded-lg border border-[#0a66c2]/40"></div>
         {/* Main image container */}
-        <div className="relative w-36 h-20 rounded-lg bg-white shadow-xl overflow-hidden border-2 border-[#a855f7]/60">
+        <div className="relative w-36 h-20 rounded-lg bg-white shadow-xl overflow-hidden border-2 border-[#0a66c2]/60">
           {/* Company image */}
           {experience.images && experience.images.length > 0 ? (
             <img 
               src={experience.images[0]} 
               alt={experience.company}
-              className="w-full h-full object-contain object-left-top bg-white"
+              className={`w-full h-full bg-white ${experience.imageFit === "cover" ? "object-cover object-top" : "object-contain object-left-top"}`}
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#a855f7]/20 to-[#6366f1]/20">
+            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#0a66c2]/20 to-[#004182]/20">
               {getCompanyIcon()}
             </div>
           )}
@@ -522,30 +471,29 @@ const TimelineItem = memo(({ experience, index, onMouseEnter, onMouseLeave, isLa
         <button
           onMouseEnter={onMouseEnter}
           onMouseLeave={onMouseLeave}
-          className="group w-full bg-white/5 backdrop-blur-xl rounded-xl border border-white/10 shadow-lg p-4 text-left hover:shadow-2xl hover:shadow-[#a855f7]/30 hover:border-[#a855f7]/50 transition-all duration-500 hover:scale-[1.02] hover:-translate-y-1 relative overflow-hidden"
+          className="group w-full bg-white rounded-xl border border-[#e0dfdc] shadow-sm p-4 text-left hover:shadow-2xl hover:shadow-[#0a66c2]/30 hover:border-[#0a66c2]/50 transition-all duration-500 hover:scale-[1.02] hover:-translate-y-1 relative overflow-hidden"
         >
           {/* Gradient overlay on hover */}
-          <div className="absolute inset-0 bg-gradient-to-br from-[#a855f7]/0 via-[#a855f7]/0 to-[#a855f7]/0 group-hover:from-[#a855f7]/5 group-hover:via-[#a855f7]/3 group-hover:to-[#a855f7]/5 transition-all duration-500 rounded-xl"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-[#0a66c2]/0 via-[#0a66c2]/0 to-[#0a66c2]/0 group-hover:from-[#0a66c2]/5 group-hover:via-[#0a66c2]/3 group-hover:to-[#0a66c2]/5 transition-all duration-500 rounded-xl"></div>
           
           <div className="relative z-10">
             <div className="space-y-1.5">
               {/* Title */}
-              <h4 className="text-base font-bold text-white leading-tight group-hover:text-[#a855f7] transition-colors duration-300">
+              <h4 className="text-base font-semibold text-[#191919] leading-tight group-hover:text-[#0a66c2] transition-colors duration-300">
               {experience.title}
             </h4>
               
               {/* Company and Working Period - Same row */}
               <div className="flex items-center justify-between gap-3 flex-wrap">
                 <div className="flex items-center gap-2">
-                  <Building2 className="w-3.5 h-3.5 text-[#a855f7]/60" />
-                  <p className="text-xs font-semibold text-gray-300">
+                  <Building2 className="w-3.5 h-3.5 text-[#0a66c2]/60" />
+                  <p className="text-xs font-semibold text-[#666666]">
                 {experience.company}
                   </p>
                 </div>
                 <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium ${
                   isEven 
-                    ? 'bg-[#a855f7]/20 text-[#a855f7]' 
-                    : 'bg-[#6366f1]/20 text-[#6366f1]'
+                    ? 'bg-[#e7f3ff] text-[#0a66c2]' : 'bg-[#e7f3ff] text-[#0a66c2]'
                 }`}>
                   <Calendar className="w-3 h-3" />
                   <span>{experience.period}</span>
@@ -560,19 +508,16 @@ const TimelineItem = memo(({ experience, index, onMouseEnter, onMouseLeave, isLa
 });
 
 const AboutPage = () => {
-  const { lang, t } = useLanguage();
+  const { t } = useLanguage();
   // Memoized calculations
-  const { totalProjects, totalCertificates, YearExperience } = useMemo(() => {
-    const storedProjects = JSON.parse(localStorage.getItem("projects") || "[]");
-    
-    const startDate = new Date("2007-01-01"); // Freelance web development from 2007; 19+ years
+  const { totalProjects, YearExperience } = useMemo(() => {
+    const startDate = new Date("2011-07-01");
     const today = new Date();
     const experience = today.getFullYear() - startDate.getFullYear() -
       (today < new Date(today.getFullYear(), startDate.getMonth(), startDate.getDate()) ? 1 : 0);
 
     return {
-      totalProjects: storedProjects.length,
-      totalCertificates: certificateList.length,
+      totalProjects: projectList.length,
       YearExperience: experience
     };
   }, []);
@@ -580,239 +525,151 @@ const AboutPage = () => {
   // Experience data with background images (can be single image or array for carousel)
   const experiences = useMemo(() => [
     {
-      title: "Software QA Engineer — Engineering Quality & Code Review",
-      company: "AAK Science",
-      period: "March 2026 – Present",
-      location: "California, USA · Remote",
-      techStack: ["Python", "React.js", "TypeScript", "JavaScript", "Code Review", "Software Testing", "Quality Assurance"],
-      achievements: [
-        "Perform frontend and backend quality assurance for a digital investment platform connecting startups with investment funds.",
-        "Review pull requests across Python, React, and TypeScript applications, assessing implementation correctness, integration quality, and maintainability.",
-        "Identify functional defects, software regressions, and inconsistencies between technical implementations and business requirements.",
-        "Collaborate with engineering teams to improve application reliability, software quality, and product delivery."
-      ]
-    },
-    {
-      title: "Senior AI & Data Engineer / Technical Lead",
+      title: "Senior AI Engineer & Software Architect",
       company: "Druid Learning",
       period: "December 2025 – November 2026",
-      location: "Remote",
-      techStack: ["Python", "FastAPI", "LiteLLM", "LLMs", "RAG", "Semantic Search", "Gemini", "Claude", "NVIDIA Cosmos", "FLUX", "Wan", "CogVideoX", "PostgreSQL", "Supabase", "React.js", "Docker", "AWS", "Google Cloud Run", "Vercel"],
+      techStack: ["Python", "FastAPI", "LLMs", "RAG", "LangChain", "LangGraph", "LiteLLM", "OpenAI", "Claude", "Gemini", "PostgreSQL", "Supabase", "React", "Docker", "AWS", "GCP"],
       achievements: [
-        "Architected and implemented a centralized multi-provider AI gateway using Python, FastAPI, and LiteLLM, providing unified model access, intelligent routing, API key management, usage metering, cost tracking, and rate limiting.",
-        "Designed AI-powered data processing pipelines for educational and scientific research applications, integrating LLMs, Retrieval-Augmented Generation, semantic search, and automated metadata extraction.",
-        "Enhanced scientific metadata extraction and standardization workflows for the Netherlands Cancer Institute (NKI), improving treatment classification, sample-level annotations, and data consistency.",
-        "Enhanced an AI-powered educational content generation platform integrating Gemini, Claude, and document retrieval workflows.",
-        "Developed LLM cost optimization strategies through intelligent model selection, context optimization, caching, and cost-quality trade-off analysis.",
-        "Evaluated and deployed multimodal AI models, including NVIDIA Cosmos, FLUX, Wan, and CogVideoX, assessing inference performance, output quality, GPU requirements, and infrastructure costs.",
-        "Designed and deployed cloud-native applications using Python, FastAPI, React, PostgreSQL, Supabase, Docker, AWS, Google Cloud Run, and Vercel.",
-        "Led technical initiatives from architecture design and technology evaluation through implementation and deployment, collaborating directly with the CTO, enterprise clients, and business stakeholders."
+        "Architected and developed AI-powered data processing platforms for educational and scientific research, using LLMs, RAG, semantic search, and automated metadata extraction.",
+        "Designed a multi-provider AI gateway with intelligent model routing, API key management, usage metering, cost tracking, and rate limiting.",
+        "Developed agentic AI workflows integrating language models, document retrieval, external tools, and automated validation.",
+        "Implemented retrieval pipelines with document processing, embeddings, vector databases, and context-aware response generation.",
+        "Optimized LLM inference costs through model selection, caching, context optimization, and cost-quality evaluation.",
+        "Evaluated multimodal models, including NVIDIA Cosmos, FLUX, Wan, and CogVideoX, for inference performance, output quality, GPU requirements, and infrastructure cost.",
+        "Developed and deployed cloud-native applications with Python, FastAPI, React, PostgreSQL, Supabase, Docker, AWS, and GCP.",
+        "Worked with technical leaders, enterprise clients, and stakeholders on architecture, engineering strategy, and AI product roadmaps."
       ]
     },
     {
-      title: "Technical Project Manager & Software Engineering Lead",
-      company: "Worldsource Wealth Management",
-      period: "September 2025 – March 2026",
-      location: "Vancouver, Canada · Remote",
-      techStack: ["Python", "FastAPI", "Node.js", "PostgreSQL", "REST APIs", "AWS", "Docker", "CI/CD", "Software Architecture"],
+      title: "AI Evaluation & Prompt Engineer",
+      company: "Outlier (Scale AI)",
+      period: "June 2025 – November 2026",
+      location: "Part-time, Freelance",
+      techStack: ["Python", "JavaScript", "TypeScript", "LLMs", "Prompt Engineering", "AI Evaluation", "RLHF", "JSON", "Pytest"],
       achievements: [
-        "Led technical planning and engineering coordination for the modernization and migration of a financial services platform.",
-        "Contributed to backend architecture and service development using Python, FastAPI, and Node.js, including REST API design, PostgreSQL data modeling, and system integrations.",
-        "Coordinated containerized application deployments and cloud infrastructure workflows using AWS, Docker, and CI/CD pipelines.",
-        "Translated complex financial business requirements into technical specifications, architectural decisions, and implementation strategies.",
-        "Managed technical dependencies and coordinated software delivery in collaboration with developers and business stakeholders."
+        "Designed and optimized structured prompts for large language models, focused on reasoning accuracy, response quality, and instruction adherence.",
+        "Evaluated AI-generated code across Python, JavaScript, and TypeScript for functional correctness, security, performance, and maintainability.",
+        "Developed domain-specific evaluation rubrics, benchmark tasks, and reference solutions for software engineering and technical reasoning.",
+        "Ran comparative model evaluations to identify hallucinations, logical inconsistencies, and reasoning limitations.",
+        "Reviewed and refined AI training datasets and gave structured technical feedback to improve reliability and output quality.",
+        "Built Python automation for response validation, evaluation scoring, and dataset quality assurance."
       ]
     },
     {
-      title: "Technical Project Lead — Cloud Infrastructure & Digital Platforms",
-      company: "EHS Leaders",
-      period: "June 2025 – October 2025",
-      location: "Los Angeles, California, USA · Remote · Part-time",
-      techStack: ["Python", "Node.js", "REST APIs", "AWS", "Docker", "GitHub Actions", "CI/CD", "Infrastructure Automation"],
-      achievements: [
-        "Coordinated software engineering, cloud infrastructure, and technical delivery initiatives across multiple digital business platforms.",
-        "Contributed to backend services, business process automation, and third-party API integrations using Python and Node.js.",
-        "Supported AWS infrastructure management, containerized deployments, and CI/CD automation using Docker and GitHub Actions.",
-        "Translated stakeholder requirements into technical implementation plans while supporting infrastructure automation and application reliability."
-      ]
-    },
-    {
-      title: "AI Engineering Lead & Technical Project Manager",
-      company: "VoilaVoice",
-      period: "March 2025 – May 2025",
-      location: "Argentina · Remote · Part-time",
-      techStack: ["Python", "FastAPI", "LangChain", "LangGraph", "LLMs", "Agentic AI", "Generative AI", "FFmpeg", "AWS", "Docker"],
-      achievements: [
-        "Contributed to the architecture and development of a generative AI platform designed to transform text documents into video content.",
-        "Supported AI backend services using Python and FastAPI, integrating document processing, LLM services, and multimedia generation components.",
-        "Contributed to agentic workflow orchestration using LangChain and LangGraph, connecting language models with automated content generation pipelines.",
-        "Designed integration approaches for FFmpeg-based multimedia processing and automated video generation.",
-        "Coordinated architectural decisions, technology evaluation, and AWS-based deployment activities, balancing scalability, performance, and infrastructure costs."
-      ]
-    },
-    {
-      title: "Data Engineer & AI Application Developer",
+      title: "Senior Data Engineer",
       company: "Gravitate",
       period: "August 2024 – November 2025",
       location: "Contract",
-      techStack: ["Python", "SQL", "GPT-3", "ETL Pipelines", "Data Modeling", "Data Transformation", "REST APIs", "React.js", "Web Scraping", "Cloud Storage", "Data Analytics"],
+      techStack: ["Python", "SQL", "Apache Airflow", "Apache Spark", "Pandas", "NumPy", "Snowflake", "PostgreSQL", "Amazon S3", "AWS", "Docker", "React"],
       achievements: [
-        "Designed and maintained Python-based ETL pipelines integrating web scraping, external APIs, and cloud storage for off-market real estate data.",
-        "Developed scalable data ingestion, transformation, and integration workflows supporting real-time property listing updates.",
-        "Designed data models and SQL/Python transformation pipelines that improved deal discovery accuracy by 25% and accelerated reporting by 40%.",
-        "Developed data infrastructure supporting GPT-3-powered real estate assistants, automated investment analysis, and natural language query processing.",
-        "Implemented backend computation services and interactive React applications providing real-time ROI and cash flow insights.",
-        "Developed analytics dashboards and agent performance scoring models to support data-driven investment decisions."
+        "Designed and maintained scalable ETL pipelines integrating external APIs, web scraping, cloud storage, and structured datasets for real estate analytics.",
+        "Developed automated ingestion, transformation, and orchestration workflows for large-scale analytical applications.",
+        "Implemented data modeling and SQL optimization to improve processing efficiency, query performance, and reporting.",
+        "Designed cloud data warehouse solutions for business intelligence, analytics, and automated reporting.",
+        "Established automated data quality checks, validation, pipeline monitoring, and error recovery.",
+        "Developed data infrastructure for AI-powered analytics, automated investment analysis, and natural language queries.",
+        "Built backend computation services and interactive analytics applications for real-time ROI, cash flow, and business insights."
       ]
     },
     {
-      title: "Senior Full-Stack & E-commerce Engineer",
-      company: "Ashleigh & Burwood",
-      period: "November 2023 – March 2025",
-      location: "United Kingdom · Remote · Part-time",
-      techStack: ["PHP", "JavaScript", "TypeScript", "React.js", "WordPress", "WooCommerce", "Shopify"],
+      title: "Senior AI & Backend Engineer",
+      company: "Prosa.ai",
+      period: "January 2023 – July 2024",
+      techStack: ["Python", "FastAPI", "Django", "PyTorch", "Hugging Face", "NLP", "OpenAI", "Node.js", "PostgreSQL", "Redis", "Docker", "Kubernetes", "AWS"],
       achievements: [
-        "Developed and maintained custom frontend and backend functionality supporting international e-commerce operations.",
-        "Supported the modernization and migration of an existing WooCommerce platform to Shopify, including website content and digital assets.",
-        "Diagnosed and resolved critical application defects, improving platform stability and reliability.",
-        "Delivered technical solutions aligned with evolving business requirements and e-commerce operations."
+        "Designed AI-powered backend services for conversational AI, natural language processing, and business automation.",
+        "Integrated machine learning models and large language model APIs into production applications.",
+        "Developed asynchronous Python services and REST APIs for inference, document processing, and automated workflows.",
+        "Modernized legacy applications with a microservices architecture and containerized deployment.",
+        "Implemented semantic search, text classification, and automated information extraction.",
+        "Established automated testing, application monitoring, and CI/CD pipelines.",
+        "Worked with AI researchers, product managers, and engineering teams to deliver production intelligent software."
       ]
     },
     {
-      title: "Technical Project Manager",
-      company: "Band of Coders",
-      period: "January 2023 – October 2023",
-      location: "Argentina · Remote · Contract",
-      techStack: ["Python", "FastAPI", "Node.js", "JavaScript", "PostgreSQL", "REST APIs", "AWS", "Docker", "CI/CD", "Software Architecture"],
+      title: "Data Engineering Consultant",
+      company: "Databricks",
+      period: "February 2022 – December 2023",
+      location: "Part-time, Contract",
+      techStack: ["Python", "PySpark", "SQL", "Databricks", "Delta Lake", "Apache Spark", "Apache Airflow", "Pandas", "AWS S3", "Azure", "Docker"],
       achievements: [
-        "Led technical planning, software architecture, and engineering initiatives focused on scalable backend systems and cloud-based applications.",
-        "Oversaw backend service development using Python, FastAPI, and Node.js, emphasizing performance, maintainability, and application reliability.",
-        "Defined technical roadmaps, evaluated technologies, and established software engineering best practices.",
-        "Guided engineering activities involving REST APIs, database architecture, system integrations, and application modernization.",
-        "Coordinated technical delivery, code quality, infrastructure optimization, and deployment processes in collaboration with business stakeholders."
+        "Designed and optimized ETL and ELT pipelines with Python, SQL, and Apache Spark for structured and unstructured datasets.",
+        "Developed distributed processing workflows on Databricks and Delta Lake for analytics and business intelligence.",
+        "Implemented data lakehouse architectures to improve accessibility, processing efficiency, and storage management.",
+        "Built automated validation, transformation, and quality monitoring so data stayed consistent across sources.",
+        "Optimized Spark jobs, SQL queries, and partitioning to improve distributed processing and infrastructure efficiency.",
+        "Integrated cloud storage, external APIs, and analytical platforms into centralized processing workflows.",
+        "Implemented workflow orchestration, pipeline monitoring, and automated error recovery."
       ]
     },
     {
-      title: "Backend & Cloud Software Engineer",
-      company: "Gapp Group",
-      period: "February 2022 – December 2022",
-      location: "Argentina · Remote · Part-time",
-      techStack: ["Python", "AWS", "SQL", "REST APIs", "CRM Integration", "Data Processing", "Backend Architecture"],
+      title: "Software Development Engineer",
+      company: "Amazon",
+      period: "March 2020 – December 2022",
+      techStack: ["Python", "Java", "TypeScript", "AWS Lambda", "Amazon EC2", "DynamoDB", "Amazon S3", "SQS", "PostgreSQL", "Docker", "Kubernetes", "Terraform", "CI/CD"],
       achievements: [
-        "Designed and developed Python-based backend services supporting CRM integrations, customer management workflows, and business process automation.",
-        "Implemented REST APIs and automated data processing workflows connecting internal applications with third-party platforms.",
-        "Supported AWS-based application infrastructure, cloud deployments, and backend architecture improvements.",
-        "Delivered maintainable technical solutions aligned with organizational requirements and operational processes."
-      ]
-    },
-    {
-      title: "Backend Team Lead",
-      company: "Santex",
-      period: "October 2021 – January 2023",
-      location: "Argentina · Remote · Full-time",
-      techStack: ["Node.js", "JavaScript", "PHP", "REST APIs", "React.js", "WordPress", "Google Cloud", "Google Analytics"],
-      achievements: [
-        "Led backend engineering for a corporate web platform featuring an AI-powered chatbot.",
-        "Designed and implemented REST APIs supporting chatbot functionality, structured content delivery, and frontend integration.",
-        "Coordinated backend architecture, technical planning, implementation activities, and third-party system integrations.",
-        "Developed analytics functionality using Google Analytics and supported cloud-based application components.",
-        "Collaborated with cross-functional engineering teams to resolve technical challenges and support reliable software delivery."
+        "Designed scalable backend services for distributed, cloud-native application architectures.",
+        "Implemented event-driven systems and asynchronous processing for high-volume workloads.",
+        "Developed APIs and microservices with an emphasis on availability, fault tolerance, security, and maintainability.",
+        "Optimized performance through database access, caching, and distributed processing.",
+        "Implemented infrastructure automation, cloud deployments, and continuous integration and delivery.",
+        "Established operational monitoring, automated testing, and incident investigation practices.",
+        "Joined architectural design discussions, technical documentation, code reviews, and cross-functional engineering work."
       ]
     },
     {
       title: "Backend Software Engineer",
-      company: "Xoor",
-      period: "March 2021 – October 2021",
-      location: "Argentina · Remote",
-      techStack: ["Node.js", "JavaScript"],
+      company: "Chattermill",
+      period: "June 2017 – February 2020",
+      techStack: ["Python", "Django", "Flask", "Node.js", "PostgreSQL", "MongoDB", "Redis", "Elasticsearch", "Celery", "RabbitMQ", "Docker", "AWS"],
       achievements: [
-        "Developed and maintained backend services for a university management system using Node.js and JavaScript.",
-        "Implemented backend business logic and application functionality based on organizational requirements.",
-        "Diagnosed and resolved technical issues, supporting application reliability and maintainability."
+        "Developed and maintained backend applications for customer analytics, automated data processing, and reporting.",
+        "Designed RESTful APIs and database-driven services for structured and unstructured data ingestion.",
+        "Implemented background processing, task queues, caching, and asynchronous workflows.",
+        "Integrated search and analytics with Elasticsearch and relational databases.",
+        "Optimized database queries and backend processing to improve responsiveness and scale.",
+        "Implemented automated testing, deployment pipelines, and application monitoring.",
+        "Worked with frontend engineers and product teams on data-driven features."
       ]
     },
     {
-      title: "Full-Stack & Cloud Software Engineer",
-      company: "AccelOne",
-      period: "January 2019 – February 2021",
-      location: "Seattle, Washington, USA",
-      techStack: ["AWS", "Firebase", "MySQL", "JavaScript", "PHP", "WordPress"],
+      title: "Full-Stack Software Engineer",
+      company: "EPAM Systems",
+      period: "September 2014 – May 2017",
+      techStack: ["JavaScript", "React", "AngularJS", "Node.js", "Express.js", "Python", "Django", "PostgreSQL", "MySQL", "HTML5", "CSS3", "Git", "Jenkins"],
       achievements: [
-        "Contributed to the development of Parachute App, a healthcare application supporting postoperative medication management.",
-        "Developed backend functionality, mobile-oriented interfaces, and administrative features for patient medication tracking and physician adjustments.",
-        "Developed and maintained database-driven application logic within an AWS-hosted environment, supporting application reliability and ongoing maintenance."
+        "Developed enterprise web applications with modern JavaScript frameworks and scalable backend technologies.",
+        "Designed RESTful APIs, database integrations, and reusable components for business requirements.",
+        "Implemented responsive interfaces, authentication workflows, and third-party integrations.",
+        "Optimized frontend performance and backend database operations.",
+        "Joined software architecture discussions, technical planning, and application modernization.",
+        "Worked with distributed development teams, QA, designers, and business stakeholders.",
+        "Supported automated testing, continuous integration, deployment, and production maintenance."
       ]
     },
     {
-      title: "Full-Stack Software Developer",
-      company: "United Virtualities",
-      period: "July 2018 – January 2019",
-      location: "Palermo, Argentina · Part-time",
-      techStack: ["JavaScript", "PHP", "MySQL", "WordPress", "jQuery", "Advanced Custom Fields (ACF)"],
+      title: "Software Developer",
+      company: "Globant",
+      period: "July 2011 – August 2014",
+      techStack: ["PHP", "Java", "JavaScript", "MySQL", "PostgreSQL", "HTML", "CSS", "jQuery", "Git", "Linux"],
       achievements: [
-        "Developed custom web application functionality for international clients, including the Recording Industry Association of America (RIAA) and GCSG.",
-        "Implemented database-driven functionality, structured content management, and custom frontend and backend application features."
-      ]
-    },
-    {
-      title: "Technical Project Lead & Infrastructure Engineer",
-      company: "HeadsUp Marketing",
-      period: "January 2014 – January 2019",
-      location: "Atlanta, Georgia, USA · Part-time",
-      techStack: ["JavaScript", "PHP", "MySQL", "WordPress", "Server Administration", "Application Security"],
-      achievements: [
-        "Managed technical projects throughout the software development lifecycle, from requirements analysis and implementation planning to development, deployment, and maintenance.",
-        "Developed custom web applications, plugins, and business-specific solutions across education, retail, marketing, and other industries.",
-        "Managed server infrastructure, application maintenance, software quality assurance, and website security incident recovery.",
-        "Collaborated directly with international clients to define technical requirements, establish project scope, and manage delivery expectations."
-      ]
-    },
-    {
-      title: "Freelance Software Engineer & Project Manager",
-      company: "Upwork",
-      period: "January 2013 – January 2018",
-      location: "International Clients · Freelance",
-      techStack: ["JavaScript", "PHP", "MySQL", "WordPress", "WooCommerce", "jQuery"],
-      achievements: [
-        "Successfully completed more than 100 software development projects and accumulated over 3,000 billable hours with international clients.",
-        "Developed custom web applications, backend services, e-commerce platforms, and business-specific software solutions.",
-        "Managed end-to-end project delivery, including requirements analysis, development, testing, deployment, and client communication.",
-        "Resolved critical application defects and security incidents for clients across the United States, United Kingdom, Spain, and Israel."
-      ]
-    },
-    {
-      title: "Freelance Web Developer",
-      company: "Independent Projects",
-      period: "2007 – 2012",
-      location: "Santa Fe, Argentina · Freelance",
-      techStack: ["PHP", "JavaScript", "HTML", "CSS", "MySQL"],
-      achievements: [
-        "Designed, developed, and maintained websites and database-driven web applications using PHP, JavaScript, HTML, CSS, and MySQL.",
-        "Managed client requirements, frontend and backend implementation, database integration, deployment, and ongoing technical support.",
-        "Combined professional software development with academic studies in Informatics Engineering."
+        "Developed and maintained database-driven web applications and enterprise business solutions.",
+        "Implemented backend logic, frontend interfaces, and relational database integrations.",
+        "Built reusable components and integrated third-party APIs into existing applications.",
+        "Developed responsive interfaces with JavaScript, HTML, CSS, and jQuery.",
+        "Optimized SQL queries, resolved defects, and supported maintenance.",
+        "Worked with development teams and business stakeholders through the software development lifecycle."
       ]
     },
   ].map((role) => ({
     ...role,
-    ...(companyImages[role.company] ? { images: [companyImages[role.company]] } : {}),
+    ...(companyImages[role.company]
+      ? { images: [companyImages[role.company]], imageFit: logoCompanies.has(role.company) ? "contain" : "cover" }
+      : {}),
   })), []);
 
-  const visibleExperiences = useMemo(() => {
-    if (lang !== "es") return experiences;
-    const months = {
-      January: "enero", February: "febrero", March: "marzo", April: "abril",
-      May: "mayo", June: "junio", July: "julio", August: "agosto",
-      September: "septiembre", October: "octubre", November: "noviembre", December: "diciembre",
-      Present: "actualidad",
-    };
-    return experiences.map((exp) => {
-      const translated = experienceEs[exp.company];
-      const period = exp.period.replace(/\b[A-Za-z]+\b/g, (word) => months[word] || word);
-      return translated
-        ? { ...exp, ...translated, period, company: translated.company || exp.company }
-        : { ...exp, period };
-    });
-  }, [experiences, lang]);
+
+  const visibleExperiences = experiences;
 
   // Modal state for experience details
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -885,33 +742,33 @@ const AboutPage = () => {
   const statsData = useMemo(() => [
     {
       icon: Code,
-      color: "from-[#6366f1] to-[#a855f7]",
+      color: "from-[#004182] to-[#0a66c2]",
       value: totalProjects,
       label: t("totalProjects"),
       description: t("totalProjectsHint"),
       animation: "fade-right",
     },
     {
-      icon: Award,
-      color: "from-[#a855f7] to-[#6366f1]",
-      value: totalCertificates,
-      label: t("certificates"),
-      description: t("certificatesHint"),
+      icon: Building2,
+      color: "from-[#0a66c2] to-[#004182]",
+      value: experiences.length,
+      label: t("organizations"),
+      description: t("organizationsHint"),
       animation: "fade-up",
     },
     {
       icon: Globe,
-      color: "from-[#6366f1] to-[#a855f7]",
+      color: "from-[#004182] to-[#0a66c2]",
       value: YearExperience,
       label: t("years"),
       description: t("yearsHint"),
       animation: "fade-left",
     },
-  ], [totalProjects, totalCertificates, YearExperience, t]);
+  ], [totalProjects, experiences.length, YearExperience, t]);
 
   return (
     <div
-      className="h-auto pb-[10%] text-white overflow-hidden px-[5%] sm:px-[5%] lg:px-[10%] mt-10 sm-mt-0" 
+      className="h-auto pb-[10%] text-[#191919] overflow-hidden px-[5%] sm:px-[5%] lg:px-[10%] mt-10 sm-mt-0" 
       id="About"
     >
       <Header />
@@ -920,16 +777,15 @@ const AboutPage = () => {
         <div className="flex flex-col-reverse lg:grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div className="space-y-6 text-center lg:text-left">
             <div data-aos="fade-right" data-aos-duration="1000">
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-500/10 border border-indigo-500/20 mb-4">
-                <div className="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></div>
-                <span className="text-xs font-semibold text-indigo-300 uppercase tracking-wider">Europa 7436, Santa Fe, Santa Fe, Argentina</span>
+              <div className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-[#0a66c2]">
+                {t("locationLabel")}
               </div>
               
             </div>
             
             <div className="space-y-4">
               <p 
-                className="text-base sm:text-lg lg:text-xl text-gray-300 leading-relaxed text-justify"
+                className="text-base sm:text-lg text-[#434343] leading-relaxed"
                 data-aos="fade-right"
                 data-aos-duration="1500"
               >
@@ -937,7 +793,7 @@ const AboutPage = () => {
               </p>
               
               <p 
-                className="text-base sm:text-lg text-gray-400 leading-relaxed text-justify"
+                className="text-base text-[#666666] leading-relaxed"
                 data-aos="fade-right"
                 data-aos-duration="1600"
               >
@@ -946,41 +802,25 @@ const AboutPage = () => {
             </div>
 
             <div className="flex flex-wrap gap-2 justify-center lg:justify-start" data-aos="fade-up" data-aos-duration="1400">
-              {(competencies[lang] || competencies.en).map((item) => (
-                <span key={item} className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-gray-300">
+              {competencies.en.map((item) => (
+                <span key={item} className="px-3 py-1 rounded-full bg-[#e7f3ff] text-xs font-medium text-[#0a66c2]">
                   {item}
                 </span>
               ))}
             </div>
 
-               {/* Quote Section */}
-      <div 
-        className="relative bg-gradient-to-br from-[#6366f1]/5 via-transparent to-[#a855f7]/5 border border-gradient-to-r border-[#6366f1]/30 rounded-2xl p-4 my-6 backdrop-blur-md shadow-2xl overflow-hidden"
-        data-aos="fade-up"
-        data-aos-duration="1700"
-      >
-        {/* Floating orbs background */}
-        <div className="absolute top-2 right-4 w-16 h-16 bg-gradient-to-r from-[#6366f1]/20 to-[#a855f7]/20 rounded-full blur-xl"></div>
-        <div className="absolute -bottom-4 -left-2 w-12 h-12 bg-gradient-to-r from-[#a855f7]/20 to-[#6366f1]/20 rounded-full blur-lg"></div>
-        
-        {/* Quote icon */}
-        <div className="absolute top-3 left-4 text-[#6366f1] opacity-30">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h4v10h-10z"/>
-          </svg>
-        </div>
-        
-        <blockquote className="text-gray-300 text-center lg:text-left italic font-medium text-sm relative z-10 pl-6">
+      <div className="border-l-2 border-[#0a66c2] pl-4 my-6">
+        <blockquote className="text-[#434343] text-sm leading-relaxed">
           “{t("quote")}”
         </blockquote>
       </div>
 
             <div className="flex flex-col lg:flex-row items-center lg:items-start gap-4 lg:gap-4 lg:px-0 w-full">
-              <a href="/Fernando-Gamba.pdf" download="Fernando-Gamba.pdf" className="w-full lg:w-auto">
+              <a href="/William-Kisob.pdf" download="William-Kisob.pdf" className="w-full lg:w-auto">
               <button 
                 data-aos="fade-up"
                 data-aos-duration="800"
-                className="w-full lg:w-auto sm:px-6 py-2 sm:py-3 rounded-lg bg-gradient-to-r from-[#6366f1] to-[#a855f7] text-white font-medium transition-all duration-300 hover:scale-105 flex items-center justify-center lg:justify-start gap-2 shadow-lg hover:shadow-xl "
+                className="w-full lg:w-auto px-5 py-2.5 rounded-full bg-[#0a66c2] text-[#ffffff] text-sm font-medium transition-colors hover:bg-[#004182] flex items-center justify-center lg:justify-start gap-2"
               >
                 <FileText className="w-4 h-4 sm:w-5 sm:h-5" /> {t("downloadCv")}
               </button>
@@ -989,7 +829,7 @@ const AboutPage = () => {
               <button 
                 data-aos="fade-up"
                 data-aos-duration="1000"
-                className="w-full lg:w-auto sm:px-6 py-2 sm:py-3 rounded-lg border border-[#a855f7]/50 text-[#a855f7] font-medium transition-all duration-300 hover:scale-105 flex items-center justify-center lg:justify-start gap-2 hover:bg-[#a855f7]/10 "
+                className="w-full lg:w-auto px-5 py-2.5 rounded-full border border-[#0a66c2] bg-white text-[#0a66c2] text-sm font-semibold transition-colors hover:bg-[#e7f3ff] flex items-center justify-center lg:justify-start gap-2"
               >
                 <Code className="w-4 h-4 sm:w-5 sm:h-5" /> {t("viewProjects")}
               </button>
@@ -1012,27 +852,27 @@ const AboutPage = () => {
         <div className="mt-24 space-y-16">
           <div className="text-center space-y-4" data-aos="fade-up" data-aos-duration="1000">
             <div className="inline-flex items-center gap-4">
-              <div className="h-px w-16 bg-gradient-to-r from-transparent via-indigo-500/50 to-indigo-500"></div>
-              <div className="p-3 rounded-full bg-gradient-to-br from-[#6366f1]/20 to-[#a855f7]/20 border border-[#a855f7]/30">
-                <Briefcase className="w-6 h-6 text-[#a855f7]" />
+              <div className="h-px w-16 bg-gradient-to-r from-transparent via-[#0a66c2] to-[#0a66c2]"></div>
+              <div className="p-3 rounded-full bg-gradient-to-br from-[#004182]/20 to-[#0a66c2]/20 border border-[#0a66c2]/30">
+                <Briefcase className="w-6 h-6 text-[#0a66c2]" />
               </div>
-              <div className="h-px w-16 bg-gradient-to-l from-transparent via-purple-500/50 to-purple-500"></div>
+              <div className="h-px w-16 bg-gradient-to-l from-transparent via-[#0a66c2] to-[#004182]"></div>
             </div>
             <h3 
-              className="text-[32px] sm:text-[44px] font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7] tracking-tight"
+              className="text-[32px] sm:text-[44px] font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#004182] to-[#0a66c2] tracking-tight"
             >
               {t("experience")}
             </h3>
-            <p className="text-gray-400 text-sm sm:text-base max-w-2xl mx-auto">
+            <p className="text-[#666666] text-sm sm:text-base max-w-2xl mx-auto">
               {t("experienceHint")}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-6xl mx-auto">
-            {(highlights[lang] || highlights.en).map((item) => (
-              <div key={item} className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-4">
-                <CheckCircle2 className="w-4 h-4 text-[#a855f7] mt-0.5 flex-shrink-0" />
-                <p className="text-sm text-gray-300 leading-relaxed">{item}</p>
+            {highlights.en.map((item) => (
+              <div key={item} className="flex items-start gap-3 rounded-xl border border-[#e0dfdc] bg-white p-4">
+                <CheckCircle2 className="w-4 h-4 text-[#0a66c2] mt-0.5 flex-shrink-0" />
+                <p className="text-sm text-[#666666] leading-relaxed">{item}</p>
               </div>
             ))}
           </div>
@@ -1132,73 +972,32 @@ const AboutPage = () => {
               </div>
           )}
 
-          {/* Education & Certifications Section */}
-          <div className="mt-16 space-y-8">
-            <div className="text-center space-y-4" data-aos="fade-up" data-aos-duration="1000">
-              <div className="inline-flex items-center gap-4">
-                <div className="h-px w-16 bg-gradient-to-r from-transparent via-indigo-500/50 to-indigo-500"></div>
-                <div className="p-3 rounded-full bg-gradient-to-br from-[#6366f1]/20 to-[#a855f7]/20 border border-[#a855f7]/30">
-                  <Award className="w-6 h-6 text-[#a855f7]" />
-                </div>
-                <div className="h-px w-16 bg-gradient-to-l from-transparent via-purple-500/50 to-purple-500"></div>
+          <section className="mt-20 rounded-2xl border border-[#e0dfdc] bg-[#ffffff] p-6 sm:p-8" data-aos="fade-up" data-aos-duration="1000">
+            <h3 className="font-serif text-3xl text-[#191919]">{t("educationLanguages")}</h3>
+            <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="rounded-xl border border-[#e0dfdc] bg-[#f3f2ef] px-5 py-4">
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#0a66c2]">{t("education")}</p>
+                <p className="mt-3 text-[#191919] leading-snug">{t("degree")}</p>
+                <p className="mt-2 text-sm text-[#434343]">{t("school")}</p>
+                <p className="mt-1 text-sm text-[#666666]">{t("schoolDetail")}</p>
               </div>
-              <h3 
-                className="text-[32px] sm:text-[44px] font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#6366f1] to-[#a855f7] tracking-tight"
-            >
-              {t("educationLanguages")}
-            </h3>
-            </div>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Education */}
-              <div 
-                className="bg-white/5 backdrop-blur-xl rounded-2xl p-6 border border-white/10"
-                data-aos="fade-right"
-                data-aos-duration="1200"
-              >
-                <h4 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
-                  <UserCheck className="w-6 h-6 text-indigo-400" />
-                  {t("education")}
-                </h4>
-                <div className="space-y-4">
-                  <div>
-                    <p className="text-white font-medium">{t("degree")}</p>
-                    <p className="text-gray-400 text-sm">Universidad Nacional del Litoral</p>
-                    <p className="text-gray-500 text-sm">Santa Fe, Argentina · 2006 – 2011</p>
-                  </div>
-                  {certificateList.map((certificate) => (
-                    <div key={certificate.id}>
-                      <p className="text-white font-medium">{t("certTitle")}</p>
-                      <p className="text-gray-400 text-sm">{certificate.issuer}</p>
-                      <p className="text-gray-500 text-sm">{t("earned")} {certificate.date}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Certifications */}
-              <div 
-                className="bg-white/5 backdrop-blur-xl rounded-2xl p-6 border border-white/10"
-                data-aos="fade-left"
-                data-aos-duration="1200"
-              >
-                <h4 className="text-xl font-semibold text-white mb-4 flex items-center gap-2">
-                  <Globe className="w-6 h-6 text-purple-400" />
-                  {t("languages")}
-                </h4>
-                <div className="space-y-3 text-sm">
-                  <div>
-                    <p className="text-white font-medium">{t("spanishName")}</p>
-                    <p className="text-gray-400">{t("spanishLevel")}</p>
-                  </div>
-                  <div>
-                    <p className="text-white font-medium">{t("englishName")}</p>
-                    <p className="text-gray-400">{t("englishLevel")}</p>
-                  </div>
-                </div>
+              <div className="rounded-xl border border-[#e0dfdc] bg-[#f3f2ef] px-5 py-4">
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#0a66c2]">{t("languages")}</p>
+                <p className="mt-3 text-[#191919]">{t("englishName")}</p>
+                <p className="mt-2 text-sm text-[#666666]">{t("englishLevel")}</p>
               </div>
             </div>
-          </div>
+            <p className="mt-8 text-[11px] font-medium uppercase tracking-[0.16em] text-[#0a66c2]">{t("certificates")}</p>
+            <ul className="mt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+              {certificates.map((certificate) => (
+                <li key={certificate.id} className="rounded-xl border border-[#e0dfdc] bg-[#f3f2ef] px-5 py-4">
+                  <p className="text-xs text-[#666666]">{certificate.date}</p>
+                  <p className="mt-2 text-[#191919] leading-snug">{certificate.title}</p>
+                  <p className="mt-1 text-sm text-[#666666]">{certificate.issuer}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
         </div>
 
       </div>

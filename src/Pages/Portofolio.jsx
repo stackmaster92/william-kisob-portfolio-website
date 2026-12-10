@@ -2,22 +2,13 @@ import React, { useEffect, useState, useCallback } from "react";
 import { projects as staticProjects } from "../data/projects";
 import { certificates as staticCertificates } from "../data/certificates";
 import { useLanguage } from "../i18n/LanguageContext";
-import { projectEs } from "../i18n/translations"; 
 
-import PropTypes from "prop-types";
-import SwipeableViews from "react-swipeable-views";
-import { useTheme } from "@mui/material/styles";
-import AppBar from "@mui/material/AppBar";
-import Tabs from "@mui/material/Tabs";
-import Tab from "@mui/material/Tab";
-import Typography from "@mui/material/Typography";
-import Box from "@mui/material/Box";
 import CardProject from "../components/CardProject";
 import TechStackIcon from "../components/TechStackIcon";
 import AOS from "aos";
 import "aos/dist/aos.css";
 import Certificate from "../components/Certificate";
-import { Code, Award, Boxes } from "lucide-react";
+import { LayoutGrid, Award, Boxes } from "lucide-react";
 
 
 const ToggleButton = ({ onClick, isShowingMore }) => {
@@ -27,8 +18,8 @@ const ToggleButton = ({ onClick, isShowingMore }) => {
     onClick={onClick}
     className="
       px-3 py-1.5
-      text-slate-300 
-      hover:text-white 
+      text-[#666666] 
+      hover:text-[#0a66c2] 
       text-sm 
       font-medium 
       transition-all 
@@ -37,12 +28,12 @@ const ToggleButton = ({ onClick, isShowingMore }) => {
       flex 
       items-center 
       gap-2
-      bg-white/5 
-      hover:bg-white/10
+      bg-white 
+      hover:bg-[#e7f3ff]
       rounded-md
       border 
-      border-white/10
-      hover:border-white/20
+      border-[#e0dfdc]
+      hover:border-[#0a66c2]
       backdrop-blur-sm
       group
       relative
@@ -70,69 +61,48 @@ const ToggleButton = ({ onClick, isShowingMore }) => {
         <polyline points={isShowingMore ? "18 15 12 9 6 15" : "6 9 12 15 18 9"}></polyline>
       </svg>
     </span>
-    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-purple-500/50 transition-all duration-300 group-hover:w-full"></span>
+    <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#0a66c2] transition-all duration-300 group-hover:w-full"></span>
   </button>
   );
 };
 
 
-function TabPanel({ children, value, index, ...other }) {
+function TabPanel({ children, value, index, id }) {
+  if (value !== index) return null;
   return (
-    <div
-      role="tabpanel"
-      hidden={value !== index}
-      id={`full-width-tabpanel-${index}`}
-      aria-labelledby={`full-width-tab-${index}`}
-      {...other}
-    >
-      {value === index && (
-        <Box sx={{ p: { xs: 1, sm: 3 } }}>
-          <Typography component="div">{children}</Typography>
-        </Box>
-      )}
+    <div role="tabpanel" id={id} className="pt-6">
+      {children}
     </div>
   );
-}
-
-TabPanel.propTypes = {
-  children: PropTypes.node,
-  index: PropTypes.number.isRequired,
-  value: PropTypes.number.isRequired,
-};
-
-function a11yProps(index) {
-  return {
-    id: `full-width-tab-${index}`,
-    "aria-controls": `full-width-tabpanel-${index}`,
-  };
 }
 
 // Tech Stack - AI/ML, Data Engineering, DevOps, and Full-Stack
 const techStacks = [
   { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", language: "Python" },
   { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg", language: "FastAPI" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg", language: "Node.js" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg", language: "React" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg", language: "JavaScript" },
   { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg", language: "TypeScript" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg", language: "PHP" },
+  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg", language: "JavaScript" },
+  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg", language: "Java" },
+  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg", language: "React" },
+  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg", language: "Next.js" },
+  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg", language: "Node.js" },
   { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg", language: "PostgreSQL" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg", language: "MySQL" },
   { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg", language: "Docker" },
+  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg", language: "Kubernetes" },
   { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg", language: "AWS" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg", language: "GCP" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", language: "GitHub Actions" },
-  { icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg", language: "Firebase" },
 ];
 
 export default function FullWidthTabs() {
-  const { t, lang } = useLanguage();
-  const theme = useTheme();
+  const { t } = useLanguage();
   const [value, setValue] = useState(0);
-  const [projects, setProjects] = useState([]);
-  const [certificates, setCertificates] = useState([]);
+  const projects = staticProjects;
+  const certificates = staticCertificates;
+  const tabs = [
+    { id: "projects-panel", label: t("projectsTab"), icon: LayoutGrid, count: projects.length },
+    { id: "certificates-panel", label: t("certificatesTab"), icon: Award, count: certificates.length },
+    { id: "tech-panel", label: t("techTab"), icon: Boxes, count: techStacks.length },
+  ];
   const [showAllProjects, setShowAllProjects] = useState(false);
-  const [showAllCertificates, setShowAllCertificates] = useState(false);
   const isMobile = window.innerWidth < 768;
   const initialItems = isMobile ? 4 : 6;
 
@@ -143,145 +113,64 @@ export default function FullWidthTabs() {
   }, []);
 
 
-  // Using static projects data - Supabase removed
-
-
-
-  useEffect(() => {
-    // Try to load from localStorage first for faster load
-    setProjects(staticProjects);
-    localStorage.setItem("projects", JSON.stringify(staticProjects));
-
-    setCertificates(staticCertificates);
-    localStorage.setItem("certificates", JSON.stringify(staticCertificates));
-  }, []);
-
   const handleChange = (event, newValue) => {
     setValue(newValue);
   };
 
-  const toggleShowMore = useCallback((type) => {
-    if (type === 'projects') {
-      setShowAllProjects(prev => !prev);
-    } else {
-      setShowAllCertificates(prev => !prev);
-    }
+  const toggleShowMore = useCallback(() => {
+    setShowAllProjects(prev => !prev);
   }, []);
 
-  const localizedProjects = projects.map((project) =>
-    lang === "es" && projectEs[project.id] ? { ...project, ...projectEs[project.id] } : project
-  );
-  const displayedProjects = showAllProjects ? localizedProjects : localizedProjects.slice(0, initialItems);
-  const displayedCertificates = showAllCertificates ? certificates : certificates.slice(0, initialItems);
+  const displayedProjects = showAllProjects ? projects : projects.slice(0, initialItems);
 
   // Sisa dari komponen (return statement) tidak ada perubahan
   return (
-    <div className="md:px-[10%] px-[5%] w-full sm:mt-0 mt-[3rem] bg-[#030014] overflow-hidden" id="Portofolio">
+    <div className="md:px-[10%] px-[5%] w-full sm:mt-0 mt-[3rem] bg-[#f3f2ef] overflow-hidden" id="Portofolio">
       {/* Header section - unchanged */}
-      <div className="text-left pb-10" data-aos="fade-up" data-aos-duration="1000">
+      <div className="text-left pb-6" data-aos="fade-up" data-aos-duration="1000">
         <h2 className="text-xl md:text-2xl font-bold flex items-center gap-2 w-full">
-          <span className="text-[#a78bfa]">02.</span>
-          <span className="text-[#a855f7]">{t("portfolio")}</span>
-          <span className="h-[1px] flex-1 bg-gradient-to-r from-[#a855f7]/60 to-transparent ml-2"></span>
+          <span className="text-[#0a66c2]">02.</span>
+          <span className="text-[#0a66c2]">{t("portfolio")}</span>
+          <span className="h-[1px] flex-1 bg-gradient-to-r from-[#0a66c2]/60 to-transparent ml-2"></span>
         </h2>
-        <p className="text-slate-400 max-w-2xl text-sm md:text-base mt-2">
-          {t("portfolioLead")}
-        </p>
       </div>
 
-      <Box sx={{ width: "100%" }}>
-        {/* AppBar and Tabs section - unchanged */}
-        <AppBar
-          position="static"
-          elevation={0}
-          sx={{
-            bgcolor: "transparent",
-            border: "1px solid rgba(255, 255, 255, 0.1)",
-            borderRadius: "20px",
-            position: "relative",
-            overflow: "hidden",
-            "&::before": {
-              content: '""',
-              position: "absolute",
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              background: "linear-gradient(180deg, rgba(139, 92, 246, 0.03) 0%, rgba(59, 130, 246, 0.03) 100%)",
-              backdropFilter: "blur(10px)",
-              zIndex: 0,
-            },
-          }}
-          className="md:px-4"
-        >
-          {/* Tabs remain unchanged */}
-          <Tabs
-            value={value}
-            onChange={handleChange}
-            textColor="secondary"
-            indicatorColor="secondary"
-            variant="fullWidth"
-            sx={{
-              minHeight: "70px",
-              "& .MuiTab-root": {
-                fontSize: { xs: "0.9rem", md: "1rem" },
-                fontWeight: "600",
-                color: "#94a3b8",
-                textTransform: "none",
-                transition: "all 0.4s cubic-bezier(0.4, 0, 0.2, 1)",
-                padding: "20px 0",
-                zIndex: 1,
-                margin: "8px",
-                borderRadius: "12px",
-                "&:hover": {
-                  color: "#ffffff",
-                  backgroundColor: "rgba(139, 92, 246, 0.1)",
-                  transform: "translateY(-2px)",
-                  "& .lucide": {
-                    transform: "scale(1.1) rotate(5deg)",
-                  },
-                },
-                "&.Mui-selected": {
-                  color: "#fff",
-                  background: "linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.2))",
-                  boxShadow: "0 4px 15px -3px rgba(139, 92, 246, 0.2)",
-                  "& .lucide": {
-                    color: "#a78bfa",
-                  },
-                },
-              },
-              "& .MuiTabs-indicator": {
-                height: 0,
-              },
-              "& .MuiTabs-flexContainer": {
-                gap: "8px",
-              },
-            }}
-          >
-            <Tab
-              icon={<Code className="mb-2 w-5 h-5 transition-all duration-300" />}
-              label={t("projectsTab")}
-              {...a11yProps(0)}
-            />
-            <Tab
-              icon={<Award className="mb-2 w-5 h-5 transition-all duration-300" />}
-              label={t("certificatesTab")}
-              {...a11yProps(1)}
-            />
-            <Tab
-              icon={<Boxes className="mb-2 w-5 h-5 transition-all duration-300" />}
-              label={t("techTab")}
-              {...a11yProps(2)}
-            />
-          </Tabs>
-        </AppBar>
+      <div>
+        <div className="relative z-10 rounded-xl border border-[#e0dfdc] bg-white p-1.5 shadow-sm">
+          <div role="tablist" aria-label={t("portfolio")} className="grid grid-cols-3 gap-1.5">
+            {tabs.map((tab, index) => {
+              const Icon = tab.icon;
+              const selected = value === index;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  id={`${tab.id}-tab`}
+                  aria-selected={selected}
+                  aria-controls={tab.id}
+                  onClick={() => handleChange(null, index)}
+                  className={`flex min-w-0 flex-col items-center justify-center gap-1 rounded-lg px-2 py-2.5 text-xs font-semibold transition-colors sm:flex-row sm:gap-2 sm:px-3 sm:py-3 sm:text-sm ${
+                    selected
+                      ? "bg-[#0a66c2] text-white shadow-sm"
+                      : "text-[#191919] hover:bg-[#f3f2ef]"
+                  }`}
+                >
+                  <Icon className="hidden h-4 w-4 shrink-0 sm:block" />
+                  <span className="leading-tight">{tab.label}</span>
+                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold ${
+                    selected ? "bg-white/20 text-white" : "bg-[#f3f2ef] text-[#666666]"
+                  }`}>
+                    {tab.count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-        <SwipeableViews
-          axis={theme.direction === "rtl" ? "x-reverse" : "x"}
-          index={value}
-          onChangeIndex={setValue}
-        >
-          <TabPanel value={value} index={0} dir={theme.direction}>
+        <div>
+          <TabPanel value={value} index={0} id="projects-panel">
             <div className="container mx-auto flex justify-center items-center overflow-hidden">
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 2xl:grid-cols-3 gap-5 auto-rows-fr">
                 {displayedProjects.map((project, index) => (
@@ -295,8 +184,11 @@ export default function FullWidthTabs() {
                       Img={project.Img}
                       Title={project.Title}
                       Description={project.Description}
+                      Company={project.Company}
+                      Period={project.Period}
                       Link={project.Link}
                       id={project.id}
+                      ImageFit={project.ImageFit}
                     />
                   </div>
                 ))}
@@ -305,38 +197,33 @@ export default function FullWidthTabs() {
             {projects.length > initialItems && (
               <div className="mt-6 w-full flex justify-start">
                 <ToggleButton
-                  onClick={() => toggleShowMore('projects')}
+                  onClick={toggleShowMore}
                   isShowingMore={showAllProjects}
                 />
               </div>
             )}
           </TabPanel>
 
-          <TabPanel value={value} index={1} dir={theme.direction}>
+          <TabPanel value={value} index={1} id="certificates-panel">
             <div className="container mx-auto flex justify-center items-center overflow-hidden">
-              <div className="grid grid-cols-1 md:grid-cols-3 md:gap-5 gap-4">
-                {displayedCertificates.map((certificate, index) => (
+              {certificates.length === 0 && (
+                <p className="text-[#666666] text-sm md:text-base py-8">{t("noCertificates")}</p>
+              )}
+              <div className="grid w-full grid-cols-1 md:grid-cols-3 md:gap-5 gap-4 items-stretch">
+                {certificates.map((certificate, index) => (
                   <div
                     key={certificate.id || index}
                     data-aos={index % 3 === 0 ? "fade-up-right" : index % 3 === 1 ? "fade-up" : "fade-up-left"}
                     data-aos-duration={index % 3 === 0 ? "1000" : index % 3 === 1 ? "1200" : "1000"}
                   >
-                    <Certificate ImgSertif={certificate.Img} />
+                    <Certificate ImgSertif={certificate.Img} title={certificate.title} />
                   </div>
                 ))}
               </div>
             </div>
-            {certificates.length > initialItems && (
-              <div className="mt-6 w-full flex justify-start">
-                <ToggleButton
-                  onClick={() => toggleShowMore('certificates')}
-                  isShowingMore={showAllCertificates}
-                />
-              </div>
-            )}
           </TabPanel>
 
-          <TabPanel value={value} index={2} dir={theme.direction}>
+          <TabPanel value={value} index={2} id="tech-panel">
             <div className="container mx-auto flex justify-center items-center overflow-hidden pb-[5%]">
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 lg:gap-8 gap-5">
                 {techStacks.map((stack, index) => (
@@ -351,8 +238,8 @@ export default function FullWidthTabs() {
               </div>
             </div>
           </TabPanel>
-        </SwipeableViews>
-      </Box>
+        </div>
+      </div>
     </div>
   );
 }
