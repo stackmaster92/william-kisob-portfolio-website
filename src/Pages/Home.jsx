@@ -12,8 +12,16 @@ const Home = () => {
   }, []);
 
   return (
-    <div className="min-h-screen overflow-hidden px-[5%] lg:px-[10%] pt-24 pb-16" id="Home">
-      <div className="mx-auto flex min-h-[calc(100vh-8rem)] max-w-6xl flex-col items-center justify-center gap-14 lg:flex-row lg:items-center lg:justify-between">
+    <div className="relative min-h-screen overflow-hidden px-[5%] lg:px-[10%] pt-24 pb-16" id="Home">
+      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
+        <img
+          src="/hero-ai-background.jpg"
+          alt=""
+          className="h-full w-full object-cover object-right"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#f3f2ef] via-[#f3f2ef]/85 to-[#f3f2ef]/30 lg:bg-gradient-to-r lg:from-[#f3f2ef] lg:via-[#f3f2ef]/88 lg:to-[#f3f2ef]/15" />
+      </div>
+      <div className="relative mx-auto flex min-h-[calc(100vh-8rem)] max-w-6xl flex-col items-center justify-center gap-14 lg:flex-row lg:items-center lg:justify-between">
         <div className="w-full max-w-xl space-y-7" data-aos="fade-up" data-aos-duration="700">
           <div className="space-y-3">
             <h1 className="font-serif text-5xl font-medium leading-[1.05] tracking-tight text-[#191919] sm:text-6xl">

@@ -1,11 +1,112 @@
-﻿import React, { useEffect, memo, useMemo } from "react"
-import { FileText, Code, Globe, ArrowUpRight, Building2 } from "lucide-react"
+﻿import React, { useEffect, memo, useMemo, useState } from "react"
+import { FileText, Code, Globe, ArrowUpRight, Building2, ChevronLeft, ChevronRight } from "lucide-react"
 import AOS from 'aos'
 import 'aos/dist/aos.css'
+import druidLearning from "../images/companies/Druid Learning.png"
+import gravitate from "../images/companies/Gravitate.png"
+import outlier from "../images/companies/Outlier.png"
+import chattermill from "../images/companies/Chattermill.png"
+import epam from "../images/companies/EPAM.jpg"
+import prosa from "../images/companies/Prosa.svg"
+import databricks from "../images/companies/Databricks.svg"
+import amazon from "../images/companies/Amazon.svg"
+import globant from "../images/companies/Globant.svg"
 import { projects as projectList } from "../data/projects"
 import { certificates } from "../data/certificates"
 import { useLanguage } from "../i18n/LanguageContext"
 import { highlights, competencies } from "../i18n/translations"
+
+const companyImages = {
+  "Druid Learning": druidLearning,
+  "Outlier (Scale AI)": outlier,
+  "Gravitate": gravitate,
+  "Prosa.ai": prosa,
+  "Databricks": databricks,
+  "Amazon": amazon,
+  "Chattermill": chattermill,
+  "EPAM Systems": epam,
+  "Globant": globant,
+}
+
+const logoCompanies = new Set(["Prosa.ai", "Databricks", "Amazon", "Globant"])
+
+const CompanySlider = memo(({ slides }) => {
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const count = slides.length
+
+  useEffect(() => {
+    if (paused || count < 2) return undefined
+    const timer = setInterval(() => {
+      setIndex((current) => (current + 1) % count)
+    }, 4500)
+    return () => clearInterval(timer)
+  }, [paused, count])
+
+  if (count === 0) return null
+
+  const slide = slides[index]
+  const showPrevious = () => setIndex((current) => (current - 1 + count) % count)
+  const showNext = () => setIndex((current) => (current + 1) % count)
+
+  return (
+    <div
+      className="w-full max-w-md justify-self-center lg:justify-self-end"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <div className="overflow-hidden rounded-xl border border-[#e0dfdc] bg-white shadow-sm">
+        <div className="relative h-56 bg-[#f3f6f8] sm:h-64">
+          <img
+            src={slide.image}
+            alt={slide.company}
+            className={`h-full w-full ${slide.fit === "contain" ? "object-contain p-10" : "object-cover object-top"}`}
+          />
+          <button
+            type="button"
+            onClick={showPrevious}
+            aria-label="Previous company"
+            className="absolute left-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#e0dfdc] bg-white text-[#191919] shadow-sm transition-colors hover:border-[#0a66c2] hover:text-[#0a66c2]"
+          >
+            <ChevronLeft className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={showNext}
+            aria-label="Next company"
+            className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#e0dfdc] bg-white text-[#191919] shadow-sm transition-colors hover:border-[#0a66c2] hover:text-[#0a66c2]"
+          >
+            <ChevronRight className="h-4 w-4" />
+          </button>
+        </div>
+        <div className="border-t border-[#e0dfdc] px-5 py-4">
+          <p className="text-sm font-semibold text-[#191919]">{slide.company}</p>
+          <p className="mt-1 text-sm text-[#0a66c2]">{slide.title}</p>
+          <p className="mt-1 text-xs text-[#666666]">
+            {slide.period}
+            {slide.location ? ` · ${slide.location}` : ""}
+          </p>
+          <div className="mt-4 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-1.5" role="tablist" aria-label="Companies">
+              {slides.map((item, itemIndex) => (
+                <button
+                  key={item.company}
+                  type="button"
+                  role="tab"
+                  aria-label={item.company}
+                  aria-selected={itemIndex === index}
+                  onClick={() => setIndex(itemIndex)}
+                  className={`h-1.5 rounded-full transition-all ${itemIndex === index ? "w-5 bg-[#0a66c2]" : "w-1.5 bg-[#e0dfdc]"}`}
+                />
+              ))}
+            </div>
+            <p className="shrink-0 text-xs text-[#666666]">{index + 1} / {count}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+})
 
 // Memoized Components
 const Header = memo(() => {
@@ -25,17 +126,6 @@ const Header = memo(() => {
   </div>
   );
 });
-
-const ProfileImage = memo(() => (
-  <div className="flex justify-center lg:justify-end">
-    <img
-      src="/photo.jpg"
-      alt="William Mokom Kisob Jr. - Senior AI and Software Engineer"
-      className="h-80 w-72 rounded-2xl border border-[#e0dfdc] object-cover object-[center_18%] sm:h-96 sm:w-80"
-      loading="lazy"
-    />
-  </div>
-));
 
 const StatCard = memo(({ icon: Icon, color, value, label, description, animation }) => (
   <div data-aos={animation} data-aos-duration={1300} className="relative group">
@@ -237,6 +327,17 @@ const AboutPage = () => {
     },
   ], []);
 
+  const companySlides = useMemo(() => experiences
+    .filter((role) => companyImages[role.company])
+    .map((role) => ({
+      company: role.company,
+      title: role.title,
+      period: role.period,
+      location: role.location,
+      image: companyImages[role.company],
+      fit: logoCompanies.has(role.company) ? "contain" : "cover",
+    })), [experiences]);
+
   // Optimized AOS initialization
   useEffect(() => {
     const initAOS = () => {
@@ -360,7 +461,7 @@ const AboutPage = () => {
             </div>
           </div>
 
-          <ProfileImage />
+          <CompanySlider slides={companySlides} />
         </div>
 
         <a href="#Portofolio">
