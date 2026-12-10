@@ -2,38 +2,48 @@
 import { FileText, Code, Globe, ArrowUpRight, Building2, ChevronLeft, ChevronRight } from "lucide-react"
 import AOS from 'aos'
 import 'aos/dist/aos.css'
-import druidLearning from "../images/companies/Druid Learning.png"
-import gravitate from "../images/companies/Gravitate.png"
-import outlier from "../images/companies/Outlier.png"
-import chattermill from "../images/companies/Chattermill.png"
-import epam from "../images/companies/EPAM.jpg"
-import prosa from "../images/companies/Prosa.svg"
-import databricks from "../images/companies/Databricks.svg"
-import amazon from "../images/companies/Amazon.svg"
-import globant from "../images/companies/Globant.svg"
+import gravitate from "../images/carousel/gravitate.png"
+import druidLearning from "../images/carousel/druid-learning.png"
+import gappGroup from "../images/carousel/gapp-group.png"
+import xoor from "../images/carousel/xoor.png"
+import ehsLeaders from "../images/carousel/ehs-leaders.png"
+import upwork from "../images/carousel/upwork.png"
+import worldsource from "../images/carousel/worldsource.png"
+import headsup from "../images/carousel/headsup.png"
+import outlier from "../images/carousel/outlier.png"
+import ashleighBurwood from "../images/carousel/ashleigh-burwood.png"
+import voila from "../images/carousel/voila.png"
+import bandOfCoders from "../images/carousel/band-of-coders.png"
+import epam from "../images/carousel/epam.jpg"
+import aak from "../images/carousel/aak.jpg"
+import santex from "../images/carousel/santex.jpg"
 import { projects as projectList } from "../data/projects"
 import { certificates } from "../data/certificates"
 import { useLanguage } from "../i18n/LanguageContext"
 import { highlights, competencies } from "../i18n/translations"
 
-const companyImages = {
-  "Druid Learning": druidLearning,
-  "Outlier (Scale AI)": outlier,
-  "Gravitate": gravitate,
-  "Prosa.ai": prosa,
-  "Databricks": databricks,
-  "Amazon": amazon,
-  "Chattermill": chattermill,
-  "EPAM Systems": epam,
-  "Globant": globant,
-}
+const carouselImages = [
+  { src: druidLearning, name: "Druid Learning" },
+  { src: outlier, name: "Outlier" },
+  { src: gravitate, name: "Gravitate" },
+  { src: epam, name: "EPAM" },
+  { src: gappGroup, name: "Gapp Group" },
+  { src: xoor, name: "XOOR" },
+  { src: ehsLeaders, name: "EHS Leaders" },
+  { src: upwork, name: "Upwork" },
+  { src: worldsource, name: "Worldsource" },
+  { src: headsup, name: "HeadsUp" },
+  { src: ashleighBurwood, name: "Ashleigh & Burwood" },
+  { src: voila, name: "Voilà" },
+  { src: bandOfCoders, name: "Band of Coders" },
+  { src: aak, name: "AAK" },
+  { src: santex, name: "Santex" },
+]
 
-const logoCompanies = new Set(["Prosa.ai", "Databricks", "Amazon", "Globant"])
-
-const CompanySlider = memo(({ slides }) => {
+const CompanySlider = memo(() => {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
-  const count = slides.length
+  const count = carouselImages.length
 
   useEffect(() => {
     if (paused || count < 2) return undefined
@@ -43,66 +53,44 @@ const CompanySlider = memo(({ slides }) => {
     return () => clearInterval(timer)
   }, [paused, count])
 
-  if (count === 0) return null
-
-  const slide = slides[index]
   const showPrevious = () => setIndex((current) => (current - 1 + count) % count)
   const showNext = () => setIndex((current) => (current + 1) % count)
 
   return (
     <div
-      className="w-full max-w-md justify-self-center lg:justify-self-end"
+      className="absolute inset-0 bg-[#f3f6f8]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
+      aria-label="Professional work samples"
     >
-      <div className="overflow-hidden rounded-xl border border-[#e0dfdc] bg-white shadow-sm">
-        <div className="relative h-56 bg-[#f3f6f8] sm:h-64">
-          <img
-            src={slide.image}
-            alt={slide.company}
-            className={`h-full w-full ${slide.fit === "contain" ? "object-contain p-10" : "object-cover object-top"}`}
-          />
-          <button
-            type="button"
-            onClick={showPrevious}
-            aria-label="Previous company"
-            className="absolute left-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#e0dfdc] bg-white text-[#191919] shadow-sm transition-colors hover:border-[#0a66c2] hover:text-[#0a66c2]"
-          >
-            <ChevronLeft className="h-4 w-4" />
-          </button>
-          <button
-            type="button"
-            onClick={showNext}
-            aria-label="Next company"
-            className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#e0dfdc] bg-white text-[#191919] shadow-sm transition-colors hover:border-[#0a66c2] hover:text-[#0a66c2]"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </div>
-        <div className="border-t border-[#e0dfdc] px-5 py-4">
-          <p className="text-sm font-semibold text-[#191919]">{slide.company}</p>
-          <p className="mt-1 text-sm text-[#0a66c2]">{slide.title}</p>
-          <p className="mt-1 text-xs text-[#666666]">
-            {slide.period}
-            {slide.location ? ` · ${slide.location}` : ""}
-          </p>
-          <div className="mt-4 flex items-center justify-between gap-3">
-            <div className="flex items-center gap-1.5" role="tablist" aria-label="Companies">
-              {slides.map((item, itemIndex) => (
-                <button
-                  key={item.company}
-                  type="button"
-                  role="tab"
-                  aria-label={item.company}
-                  aria-selected={itemIndex === index}
-                  onClick={() => setIndex(itemIndex)}
-                  className={`h-1.5 rounded-full transition-all ${itemIndex === index ? "w-5 bg-[#0a66c2]" : "w-1.5 bg-[#e0dfdc]"}`}
-                />
-              ))}
-            </div>
-            <p className="shrink-0 text-xs text-[#666666]">{index + 1} / {count}</p>
-          </div>
-        </div>
+      {carouselImages.map((item, itemIndex) => (
+        <img
+          key={item.name}
+          src={item.src}
+          alt=""
+          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${itemIndex === index ? "opacity-100" : "opacity-0"}`}
+        />
+      ))}
+      <div className="absolute bottom-4 right-4 z-10 flex items-center gap-2">
+        <p className="rounded-full bg-white px-3 py-1 text-xs font-medium text-[#191919] shadow-sm">
+          {index + 1} / {count}
+        </p>
+        <button
+          type="button"
+          onClick={showPrevious}
+          aria-label="Previous company"
+          className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#191919] shadow-sm transition-colors hover:text-[#0a66c2]"
+        >
+          <ChevronLeft className="h-4 w-4" />
+        </button>
+        <button
+          type="button"
+          onClick={showNext}
+          aria-label="Next company"
+          className="flex h-8 w-8 items-center justify-center rounded-full bg-white text-[#191919] shadow-sm transition-colors hover:text-[#0a66c2]"
+        >
+          <ChevronRight className="h-4 w-4" />
+        </button>
       </div>
     </div>
   )
@@ -112,7 +100,7 @@ const CompanySlider = memo(({ slides }) => {
 const Header = memo(() => {
   const { t } = useLanguage();
   return (
-  <div className="text-left lg:mb-8 mb-2">
+  <div className="mb-2 text-left">
     <div className="relative group" data-aos="zoom-in-up" data-aos-duration="600">
       <h2 className="text-xl md:text-2xl font-bold flex items-center gap-2 w-full">
         <span className="text-[#0a66c2]">01.</span>
@@ -327,17 +315,6 @@ const AboutPage = () => {
     },
   ], []);
 
-  const companySlides = useMemo(() => experiences
-    .filter((role) => companyImages[role.company])
-    .map((role) => ({
-      company: role.company,
-      title: role.title,
-      period: role.period,
-      location: role.location,
-      image: companyImages[role.company],
-      fit: logoCompanies.has(role.company) ? "contain" : "cover",
-    })), [experiences]);
-
   // Optimized AOS initialization
   useEffect(() => {
     const initAOS = () => {
@@ -395,11 +372,10 @@ const AboutPage = () => {
       className="h-auto pb-[10%] text-[#191919] overflow-hidden px-[5%] sm:px-[5%] lg:px-[10%] mt-10 sm-mt-0" 
       id="About"
     >
+      <div className="overflow-hidden rounded-2xl border border-[#e0dfdc] bg-white shadow-sm">
+        <div className="grid items-stretch lg:grid-cols-2 lg:min-h-[34rem]">
+          <div className="order-2 flex flex-col justify-center space-y-5 px-6 py-8 text-center sm:px-8 sm:py-10 lg:order-1 lg:px-10 lg:py-10 lg:text-left">
       <Header />
-
-      <div className="w-full mx-auto pt-8 sm:pt-12 relative">
-        <div className="flex flex-col-reverse lg:grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-          <div className="space-y-6 text-center lg:text-left">
             <div data-aos="fade-right" data-aos-duration="1000">
               <div className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-[#0a66c2]">
                 {t("locationLabel")}
@@ -460,10 +436,13 @@ const AboutPage = () => {
               </a>
             </div>
           </div>
-
-          <CompanySlider slides={companySlides} />
+          <div className="relative order-1 h-64 overflow-hidden border-b border-[#e0dfdc] bg-[#f3f6f8] sm:h-80 lg:order-2 lg:h-full lg:min-h-[34rem] lg:border-b-0 lg:border-l">
+            <CompanySlider />
+          </div>
         </div>
+      </div>
 
+      <div>
         <a href="#Portofolio">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 cursor-pointer">
             {statsData.map((stat) => (
