@@ -68,7 +68,7 @@ const CompanySlider = memo(() => {
           key={item.name}
           src={item.src}
           alt=""
-          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${itemIndex === index ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 h-full w-full object-cover object-[center_22%] transition-opacity duration-700 ${itemIndex === index ? "opacity-100" : "opacity-0"}`}
         />
       ))}
       <div className="absolute bottom-4 right-4 z-10 flex items-center gap-2">
@@ -373,8 +373,8 @@ const AboutPage = () => {
       id="About"
     >
       <div className="overflow-hidden rounded-2xl border border-[#e0dfdc] bg-white shadow-sm">
-        <div className="grid items-stretch lg:grid-cols-2 lg:min-h-[34rem]">
-          <div className="order-2 flex flex-col justify-center space-y-5 px-6 py-8 text-center sm:px-8 sm:py-10 lg:order-1 lg:px-10 lg:py-10 lg:text-left">
+        <div className="grid items-stretch lg:grid-cols-2">
+          <div className="order-2 flex flex-col justify-center space-y-4 px-6 py-8 text-center sm:px-8 lg:order-1 lg:px-10 lg:py-8 lg:text-left">
       <Header />
             <div data-aos="fade-right" data-aos-duration="1000">
               <div className="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-[#0a66c2]">
@@ -385,7 +385,7 @@ const AboutPage = () => {
             
             <div className="space-y-4">
               <p 
-                className="text-base sm:text-lg text-[#434343] leading-relaxed"
+                className="text-sm leading-relaxed text-[#434343] sm:text-[15px]"
                 data-aos="fade-right"
                 data-aos-duration="1500"
               >
@@ -393,7 +393,7 @@ const AboutPage = () => {
               </p>
               
               <p 
-                className="text-base text-[#666666] leading-relaxed"
+                className="text-sm leading-relaxed text-[#666666]"
                 data-aos="fade-right"
                 data-aos-duration="1600"
               >
@@ -436,7 +436,7 @@ const AboutPage = () => {
               </a>
             </div>
           </div>
-          <div className="relative order-1 h-64 overflow-hidden border-b border-[#e0dfdc] bg-[#f3f6f8] sm:h-80 lg:order-2 lg:h-full lg:min-h-[34rem] lg:border-b-0 lg:border-l">
+          <div className="relative order-1 h-52 overflow-hidden border-b border-[#e0dfdc] bg-[#f3f6f8] sm:h-64 lg:order-2 lg:h-auto lg:min-h-full lg:border-b-0 lg:border-l">
             <CompanySlider />
           </div>
         </div>
