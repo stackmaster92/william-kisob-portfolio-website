@@ -15,19 +15,6 @@ const Navbar = () => {
         { href: "#Contact", label: t("contact") },
     ];
     
-    const scrollToAppointment = (e) => {
-        e.preventDefault();
-        const section = document.querySelector("#Appointment");
-        if (section) {
-            const top = section.offsetTop - 100;
-            window.scrollTo({
-                top: top,
-                behavior: "smooth"
-            });
-        }
-        setIsOpen(false);
-    };
-
     useEffect(() => {
         const handleScroll = () => {
             setScrolled(window.scrollY > 20);
@@ -112,13 +99,6 @@ const Navbar = () => {
                                     {item.label}
                                 </a>
                             ))}
-                            <a
-                                href="#Appointment"
-                                onClick={scrollToAppointment}
-                                className="rounded-full bg-[#0a66c2] px-4 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-[#004182]"
-                            >
-                                {t("bookAppointment")}
-                            </a>
                         </div>
                     </div>
         
@@ -164,18 +144,6 @@ const Navbar = () => {
                             {item.label}
                         </a>
                     ))}
-                    <a
-                        href="#Appointment"
-                        onClick={scrollToAppointment}
-                        className="block px-4 py-3 text-center text-base font-semibold text-white bg-[#0a66c2] rounded-full"
-                        style={{
-                            transitionDelay: `${navItems.length * 100}ms`,
-                            transform: isOpen ? "translateX(0)" : "translateX(50px)",
-                            opacity: isOpen ? 1 : 0,
-                        }}
-                    >
-                        {t("bookAppointment")}
-                    </a>
                 </div>
             </div>
         </nav>

@@ -1,34 +1,11 @@
-﻿import React, { useEffect, memo, useMemo, useState, useRef } from "react"
-import { FileText, Code, Globe, ArrowUpRight, ChevronDown, Briefcase, Building2, Calendar, CheckCircle2, TrendingUp, Zap, MapPin, ChevronLeft, ChevronRight, Server, Cloud, Target, Layers, Monitor, Brain } from "lucide-react"
+﻿import React, { useEffect, memo, useMemo } from "react"
+import { FileText, Code, Globe, ArrowUpRight, Building2 } from "lucide-react"
 import AOS from 'aos'
 import 'aos/dist/aos.css'
-import druidLearning from "../images/companies/Druid Learning.png"
-import gravitate from "../images/companies/Gravitate.png"
-import outlier from "../images/companies/Outlier.png"
-import chattermill from "../images/companies/Chattermill.png"
-import epam from "../images/companies/EPAM.jpg"
-import prosa from "../images/companies/Prosa.svg"
-import databricks from "../images/companies/Databricks.svg"
-import amazon from "../images/companies/Amazon.svg"
-import globant from "../images/companies/Globant.svg"
 import { projects as projectList } from "../data/projects"
 import { certificates } from "../data/certificates"
 import { useLanguage } from "../i18n/LanguageContext"
 import { highlights, competencies } from "../i18n/translations"
-
-const companyImages = {
-  "Druid Learning": druidLearning,
-  "Outlier (Scale AI)": outlier,
-  "Gravitate": gravitate,
-  "Prosa.ai": prosa,
-  "Databricks": databricks,
-  "Amazon": amazon,
-  "Chattermill": chattermill,
-  "EPAM Systems": epam,
-  "Globant": globant,
-}
-
-const logoCompanies = new Set(["Prosa.ai", "Databricks", "Amazon", "Globant"])
 
 // Memoized Components
 const Header = memo(() => {
@@ -103,409 +80,6 @@ const StatCard = memo(({ icon: Icon, color, value, label, description, animation
     </div>
   </div>
 ));
-
-// Experience Accordion Component with Professional Design
-const ExperienceItem = memo(({ title, company, period, achievements, index, isOpen, onToggle }) => {
-  const { t } = useLanguage();
-  // Determine icon based on title
-  const getIcon = () => {
-    if (title.toLowerCase().includes('lead') || title.toLowerCase().includes('manager')) {
-      return <Briefcase className="w-5 h-5" />;
-    } else if (title.toLowerCase().includes('devops') || title.toLowerCase().includes('sre') || title.toLowerCase().includes('platform')) {
-      return <Zap className="w-5 h-5" />;
-    } else if (title.toLowerCase().includes('engineer')) {
-      return <Code className="w-5 h-5" />;
-    }
-    return <Briefcase className="w-5 h-5" />;
-  };
-
-  return (
-    <div 
-      className="group relative bg-gradient-to-br from-white via-white to-white backdrop-blur-xl rounded-2xl border border-[#e0dfdc] hover:border-[#0a66c2]/30 transition-all duration-300 overflow-hidden shadow-lg hover:shadow-xl hover:shadow-sm"
-      data-aos="fade-up"
-      data-aos-duration={`${1200 + (index * 100)}`}
-    >
-      {/* Gradient overlay on hover */}
-      <div className="absolute inset-0 bg-gradient-to-br from-[#0a66c2]/0 via-[#0a66c2]/0 to-[#0a66c2]/0 group-hover:from-[#0a66c2]/5 group-hover:via-[#0a66c2]/5 group-hover:to-[#0a66c2]/5 transition-all duration-300"></div>
-      
-      {/* Left border accent */}
-      <div className={`absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b from-[#0a66c2] to-[#004182] transition-all duration-300 ${isOpen ? 'opacity-100' : 'opacity-0 group-hover:opacity-50'}`}></div>
-      
-      <button
-        onClick={onToggle}
-        className="w-full p-5 sm:p-6 flex items-center justify-between text-left hover:bg-[#f3f2ef] transition-all duration-300 relative z-10"
-      >
-        <div className="flex items-start gap-4 flex-1 min-w-0">
-          {/* Icon */}
-          <div className="flex-shrink-0 mt-1">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#e7f3ff] to-[#e7f3ff] border border-[#0a66c2]/30 flex items-center justify-center text-[#0a66c2] group-hover:scale-110 transition-transform duration-300">
-              {getIcon()}
-            </div>
-          </div>
-          
-          {/* Content */}
-          <div className="flex-1 min-w-0">
-            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
-              <div className="flex-1 min-w-0">
-                <h4 className="text-lg sm:text-xl font-semibold text-[#191919] mb-1.5 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-[#0a66c2] group-hover:to-[#004182] transition-all duration-300">
-                  {title}
-                </h4>
-                <div className="flex items-center gap-2 flex-wrap">
-                  <div className="flex items-center gap-1.5 text-[#0a66c2]">
-                    <Building2 className="w-4 h-4" />
-                    <p className="text-sm font-medium">{company}</p>
-                  </div>
-                </div>
-              </div>
-              
-              {/* Period Badge */}
-              <div className="flex items-center gap-2 flex-shrink-0">
-                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#e7f3ff] border border-[#0a66c2]/20">
-                  <Calendar className="w-3.5 h-3.5 text-[#0a66c2]" />
-                  <span className="text-xs font-medium text-[#0a66c2] whitespace-nowrap">{period}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        {/* Chevron Icon */}
-        <div className="ml-4 flex-shrink-0">
-          <div className={`w-10 h-10 rounded-lg bg-[#f3f2ef] border border-[#e0dfdc] flex items-center justify-center transition-all duration-300 ${isOpen ? 'rotate-180 bg-[#e7f3ff] border-[#0a66c2]/20' : 'group-hover:bg-[#e7f3ff]'}`}>
-            <ChevronDown className={`w-5 h-5 transition-colors duration-300 ${isOpen ? 'text-[#0a66c2]' : 'text-[#666666]'}`} />
-          </div>
-        </div>
-      </button>
-      
-      {/* Expanded Content */}
-      {isOpen && (
-        <div 
-          data-expanded-content
-          className="px-5 sm:px-6 pb-5 sm:pb-6 pt-0 border-t border-[#e0dfdc] relative z-10 animate-in slide-in-from-top-2 duration-300"
-        >
-          <div className="mt-4 flex flex-col h-full">
-            <div className="flex items-center gap-2 mb-5 flex-shrink-0">
-              <TrendingUp className="w-4 h-4 text-[#0a66c2]" />
-              <h5 className="text-sm font-semibold text-[#666666] uppercase tracking-wide">{t("keyAchievements")}</h5>
-            </div>
-            <ul className="space-y-3 flex-1">
-              {achievements.map((achievement, idx) => (
-                <li key={idx} className="flex items-start gap-3 group/item">
-                  <div className="flex-shrink-0 mt-1">
-                    <CheckCircle2 className="w-5 h-5 text-[#0a66c2] group-hover/item:text-[#0a66c2] transition-colors duration-200" />
-                  </div>
-                  <p className="text-[#666666] text-sm leading-relaxed flex-1 group-hover/item:text-[#191919] transition-colors duration-200">
-                    {achievement}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-});
-
-// Image Carousel Component
-const ImageCarousel = memo(({ images, currentIndex, onNext, onPrevious, onDotClick }) => {
-  if (!images || images.length === 0) return null;
-  if (images.length === 1) {
-    return (
-      <div 
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-700"
-        style={{
-          backgroundImage: `url(${images[0]})`,
-          filter: 'blur(0px) brightness(0.75)',
-          height: '100%',
-          width: '100%',
-          objectFit: 'cover'
-        }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/40"></div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="relative w-full h-full" style={{ height: '100%', width: '100%' }}>
-      {/* Carousel Images - Fixed Height Container */}
-      <div className="relative w-full h-full overflow-hidden" style={{ height: '100%', width: '100%' }}>
-        {images.map((image, index) => (
-          <div
-            key={index}
-            className={`absolute inset-0 transition-all duration-700 ${
-              index === currentIndex ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
-            }`}
-            style={{
-              backgroundImage: `url(${image})`,
-              backgroundSize: 'cover',
-              backgroundPosition: 'center',
-              backgroundRepeat: 'no-repeat',
-              filter: 'blur(0px) brightness(0.75)',
-              height: '100%',
-              width: '100%',
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0
-            }}
-          >
-            <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/40"></div>
-          </div>
-        ))}
-      </div>
-
-      {/* Navigation Arrows */}
-      {images.length > 1 && (
-        <>
-          <button
-            onClick={onPrevious}
-            className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-sm border border-[#e0dfdc] flex items-center justify-center text-white transition-all duration-300 hover:scale-110"
-            aria-label="Previous image"
-          >
-            <ChevronLeft className="w-5 h-5" />
-          </button>
-          <button
-            onClick={onNext}
-            className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-black/40 hover:bg-black/60 backdrop-blur-sm border border-[#e0dfdc] flex items-center justify-center text-white transition-all duration-300 hover:scale-110"
-            aria-label="Next image"
-          >
-            <ChevronRight className="w-5 h-5" />
-          </button>
-        </>
-      )}
-
-      {/* Dots Indicator */}
-      {images.length > 1 && (
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
-          {images.map((_, index) => (
-            <button
-              key={index}
-              onClick={() => onDotClick(index)}
-              className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                index === currentIndex 
-                  ? 'bg-[#0a66c2] w-8' 
-                  : 'bg-white/40 hover:bg-white/60'
-              }`}
-              aria-label={`Go to image ${index + 1}`}
-            />
-          ))}
-        </div>
-      )}
-    </div>
-  );
-});
-
-// Experience Detail Card - Simplified card style (not modal)
-const ExperienceDetailCard = memo(({ experience, position }) => {
-  const { t } = useLanguage();
-  if (!experience) return null;
-
-  return (
-    <div 
-      className="w-[700px] max-w-[90vw] bg-white rounded-xl border border-[#e0dfdc] shadow-2xl p-6 animate-card-enter"
-            style={{
-        position: 'fixed',
-        top: position?.top || '50%',
-        left: position?.left || 'auto',
-        right: position?.right || 'auto',
-        transform: position?.transform || 'translateY(-50%)',
-        zIndex: 50,
-        maxHeight: '80vh',
-        overflowY: 'auto',
-        boxShadow: '0 12px 32px rgba(0, 0, 0, 0.12)'
-      }}
-      onMouseEnter={(e) => e.stopPropagation()}
-    >
-      {/* Header */}
-      <div className="mb-4 pb-4 border-b border-[#e0dfdc]">
-        <div className="flex items-start justify-between gap-4 mb-3">
-          <div className="flex-1">
-            <h3 className="text-xl font-semibold text-[#191919] mb-2">
-                {experience.title}
-              </h3>
-            <div className="flex items-center gap-2">
-              <Building2 className="w-4 h-4 text-[#0a66c2]/60" />
-              <p className="text-sm font-semibold text-[#666666]">
-                {experience.company}
-              </p>
-            </div>
-            {experience.location && (
-              <p className="text-xs text-[#666666] mt-1.5 flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#0a66c2]/70" />
-                {experience.location}
-              </p>
-            )}
-          </div>
-          <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#e7f3ff] border border-[#0a66c2]/20 flex-shrink-0">
-            <Calendar className="w-3.5 h-3.5 text-[#0a66c2]" />
-            <span className="text-xs font-semibold text-[#0a66c2] whitespace-nowrap">{experience.period}</span>
-          </div>
-            </div>
-          </div>
-
-      {/* Achievements Section */}
-      <div className="mb-4">
-        <div className="flex items-center gap-2 mb-3">
-          <TrendingUp className="w-4 h-4 text-[#0a66c2]" />
-              <h4 className="text-xs font-semibold text-[#191919] uppercase tracking-wide">{t("keyAchievements")}</h4>
-            </div>
-        <ul className="space-y-2.5 max-h-[300px] overflow-y-auto custom-scrollbar">
-              {experience.achievements.map((achievement, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 group/item p-2 rounded-lg hover:bg-[#f3f2ef] transition-colors duration-200">
-                  <div className="flex-shrink-0 mt-0.5">
-                <CheckCircle2 className="w-4 h-4 text-[#0a66c2] group-hover/item:text-[#0a66c2] transition-colors duration-200" />
-                  </div>
-              <p className="text-sm text-[#666666] leading-relaxed flex-1 group-hover/item:text-[#191919] transition-colors duration-200">
-                    {achievement}
-                  </p>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-      {/* Tech Stack Section */}
-          {experience.techStack && experience.techStack.length > 0 && (
-        <div className="pt-4 border-t border-[#e0dfdc]">
-              <div className="flex items-center gap-2 mb-3">
-            <Code className="w-4 h-4 text-[#0a66c2]" />
-                <h4 className="text-xs font-semibold text-[#191919] uppercase tracking-wide">{t("techStack")}</h4>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {experience.techStack.map((tech, idx) => (
-                  <span
-                    key={idx}
-                className="px-2.5 py-1 rounded-full bg-[#e7f3ff] text-xs text-[#0a66c2] font-medium"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-    </div>
-  );
-});
-
-// Timeline Component - Updated to match image style
-const TimelineItem = memo(({ experience, index, onMouseEnter, onMouseLeave, isLast }) => {
-  // Extract year from period (e.g., "Aug 2024 – Nov 2025" -> "2024")
-  const getYear = () => {
-    const yearMatch = experience.period.match(/\d{4}/);
-    return yearMatch ? yearMatch[0] : '';
-  };
-
-  const year = getYear();
-  const isEven = index % 2 === 0; // Alternate left/right positioning
-
-  // Get icon based on company/role - Professional icon mapping
-  const getCompanyIcon = () => {
-    const title = experience.title.toLowerCase();
-    const company = experience.company.toLowerCase();
-    
-    if (title.includes('qa') || title.includes('quality')) {
-      return <CheckCircle2 className="w-7 h-7 text-[#0a66c2]" />;
-    }
-    if (title.includes('ai') || title.includes('data engineer')) {
-      return <Brain className="w-7 h-7 text-[#0a66c2]" />;
-    }
-    if (title.includes('cloud') || title.includes('infrastructure')) {
-      return <Cloud className="w-7 h-7 text-[#0a66c2]" />;
-    }
-    if (title.includes('project') || title.includes('lead')) {
-      return <Target className="w-7 h-7 text-[#0a66c2]" />;
-    }
-    if (title.includes('full-stack') || title.includes('full stack') || title.includes('e-commerce')) {
-      return <Layers className="w-7 h-7 text-[#0a66c2]" />;
-    }
-    if (title.includes('backend')) {
-      return <Server className="w-7 h-7 text-[#0a66c2]" />;
-    }
-    if (title.includes('freelance') || title.includes('web developer')) {
-      return <Monitor className="w-7 h-7 text-[#0a66c2]" />;
-    }
-    return <Briefcase className="w-7 h-7 text-[#0a66c2]" />;
-  };
-
-  return (
-    <div className="relative flex items-start mb-8">
-      {/* Timeline Line - Centered vertical line with professional styling */}
-      {!isLast && (
-        <div className="absolute left-1/2 top-16 bottom-0 transform -translate-x-1/2 z-0">
-          {/* Glow effect */}
-          <div className="absolute left-1/2 top-0 bottom-0 w-[4px] -translate-x-1/2 bg-gradient-to-b from-[#0a66c2]/20 via-[#0a66c2]/15 to-transparent blur-sm"></div>
-          {/* Main line */}
-          <div className="absolute left-1/2 top-0 bottom-0 w-[2px] -translate-x-1/2 bg-gradient-to-b from-[#0a66c2]/70 via-[#0a66c2]/60 to-[#0a66c2]/40"></div>
-          {/* Inner highlight */}
-          <div className="absolute left-1/2 top-0 bottom-0 w-[1px] -translate-x-1/2 bg-gradient-to-b from-white/30 via-[#0a66c2]/50 to-transparent"></div>
-        </div>
-      )}
-      
-      {/* Company Image - Rectangular image centered on timeline */}
-      <div className="absolute left-1/2 top-2 transform -translate-x-1/2 z-10 w-36 h-20 flex items-center justify-center">
-        {/* Outer glow */}
-        <div className="absolute inset-0 rounded-lg bg-[#0a66c2]/20 blur-md"></div>
-        {/* Shadow ring */}
-        <div className="absolute inset-0 rounded-lg border border-[#0a66c2]/40"></div>
-        {/* Main image container */}
-        <div className="relative w-36 h-20 rounded-lg bg-white shadow-xl overflow-hidden border-2 border-[#0a66c2]/60">
-          {/* Company image */}
-          {experience.images && experience.images.length > 0 ? (
-            <img 
-              src={experience.images[0]} 
-              alt={experience.company}
-              className={`w-full h-full bg-white ${experience.imageFit === "cover" ? "object-cover object-top" : "object-contain object-left-top"}`}
-            />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#0a66c2]/20 to-[#004182]/20">
-              {getCompanyIcon()}
-            </div>
-          )}
-            </div>
-          </div>
-          
-      {/* Card - Alternating left/right */}
-      <div className={`w-[calc(50%-6.5rem)] ${isEven ? 'mr-auto pr-8' : 'ml-auto pl-8'}`}>
-        <button
-          onMouseEnter={onMouseEnter}
-          onMouseLeave={onMouseLeave}
-          className="group w-full bg-white rounded-xl border border-[#e0dfdc] shadow-sm p-4 text-left hover:shadow-2xl hover:shadow-[#0a66c2]/30 hover:border-[#0a66c2]/50 transition-all duration-500 hover:scale-[1.02] hover:-translate-y-1 relative overflow-hidden"
-        >
-          {/* Gradient overlay on hover */}
-          <div className="absolute inset-0 bg-gradient-to-br from-[#0a66c2]/0 via-[#0a66c2]/0 to-[#0a66c2]/0 group-hover:from-[#0a66c2]/5 group-hover:via-[#0a66c2]/3 group-hover:to-[#0a66c2]/5 transition-all duration-500 rounded-xl"></div>
-          
-          <div className="relative z-10">
-            <div className="space-y-1.5">
-              {/* Title */}
-              <h4 className="text-base font-semibold text-[#191919] leading-tight group-hover:text-[#0a66c2] transition-colors duration-300">
-              {experience.title}
-            </h4>
-              
-              {/* Company and Working Period - Same row */}
-              <div className="flex items-center justify-between gap-3 flex-wrap">
-                <div className="flex items-center gap-2">
-                  <Building2 className="w-3.5 h-3.5 text-[#0a66c2]/60" />
-                  <p className="text-xs font-semibold text-[#666666]">
-                {experience.company}
-                  </p>
-                </div>
-                <div className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium ${
-                  isEven 
-                    ? 'bg-[#e7f3ff] text-[#0a66c2]' : 'bg-[#e7f3ff] text-[#0a66c2]'
-                }`}>
-                  <Calendar className="w-3 h-3" />
-                  <span>{experience.period}</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </button>
-      </div>
-    </div>
-  );
-});
 
 const AboutPage = () => {
   const { t } = useLanguage();
@@ -661,58 +235,7 @@ const AboutPage = () => {
         "Worked with development teams and business stakeholders through the software development lifecycle."
       ]
     },
-  ].map((role) => ({
-    ...role,
-    ...(companyImages[role.company]
-      ? { images: [companyImages[role.company]], imageFit: logoCompanies.has(role.company) ? "contain" : "cover" }
-      : {}),
-  })), []);
-
-
-  const visibleExperiences = experiences;
-
-  // Modal state for experience details
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedExperienceIndex, setSelectedExperienceIndex] = useState(0);
-  const [modalPosition, setModalPosition] = useState({ top: '50%', left: '32px', right: 'auto', transform: 'translateY(-50%)' });
-  const cardRefs = useRef(experiences.map(() => React.createRef()));
-  const hideCardTimeoutRef = useRef(null);
-
-  // Calculate minimum height needed to display all companies in timeline
-  // Header: ~68px (mb-6 + h4 + p) + Padding: ~48px (p-5 sm:p-6) + Items: 9 × ~60px + Gaps: 8 × 32px + Extra bottom space
-  // Maximum 9 items without scrollbar, more than 9 will show scrollbar
-  const minHeightForAllCompanies = useMemo(() => {
-    const headerHeight = 68; // mb-6 (24px) + h4 (28px) + p (16px)
-    const paddingHeight = 48; // p-5 sm:p-6 top and bottom
-    const itemHeight = 60; // Each timeline item approximate height (reduced for compact design)
-    const gapHeight = 32; // mb-8 (2rem = 32px)
-    const extraBottomSpace = 8; // Extra space at bottom to ensure last item is fully visible
-    const maxItemsWithoutScroll = 9; // Maximum items to display without scrollbar
-    const itemsToCalculate = Math.min(experiences.length, maxItemsWithoutScroll);
-    const totalItemsHeight = itemsToCalculate * itemHeight;
-    const totalGapsHeight = (itemsToCalculate - 1) * gapHeight;
-    return headerHeight + paddingHeight + totalItemsHeight + totalGapsHeight + extraBottomSpace;
-  }, [experiences.length]);
-
-  // Hide card on scroll
-  useEffect(() => {
-    const handleScroll = () => {
-      if (isModalOpen) {
-        // Clear any pending hide timeout
-        if (hideCardTimeoutRef.current) {
-          clearTimeout(hideCardTimeoutRef.current);
-          hideCardTimeoutRef.current = null;
-        }
-        // Hide the card immediately when scrolling
-        setIsModalOpen(false);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, [isModalOpen]);
+  ], []);
 
   // Optimized AOS initialization
   useEffect(() => {
@@ -848,129 +371,56 @@ const AboutPage = () => {
           </div>
         </a>
 
-        {/* Professional Experience Section */}
-        <div className="mt-24 space-y-16">
-          <div className="text-center space-y-4" data-aos="fade-up" data-aos-duration="1000">
-            <div className="inline-flex items-center gap-4">
-              <div className="h-px w-16 bg-gradient-to-r from-transparent via-[#0a66c2] to-[#0a66c2]"></div>
-              <div className="p-3 rounded-full bg-gradient-to-br from-[#004182]/20 to-[#0a66c2]/20 border border-[#0a66c2]/30">
-                <Briefcase className="w-6 h-6 text-[#0a66c2]" />
-              </div>
-              <div className="h-px w-16 bg-gradient-to-l from-transparent via-[#0a66c2] to-[#004182]"></div>
-            </div>
-            <h3 
-              className="text-[32px] sm:text-[44px] font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#004182] to-[#0a66c2] tracking-tight"
-            >
-              {t("experience")}
+        <div className="mt-24">
+          <div data-aos="fade-up" data-aos-duration="1000">
+            <h3 className="flex items-center gap-2 text-xl font-bold md:text-2xl">
+              <span className="text-[#0a66c2]">{t("experience")}</span>
+              <span className="ml-2 h-px flex-1 bg-gradient-to-r from-[#0a66c2]/60 to-transparent"></span>
             </h3>
-            <p className="text-[#666666] text-sm sm:text-base max-w-2xl mx-auto">
+            <p className="mt-3 max-w-2xl text-sm text-[#666666] sm:text-base">
               {t("experienceHint")}
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-6xl mx-auto">
+          <ul className="mt-8 grid grid-cols-1 gap-x-10 gap-y-3 md:grid-cols-2">
             {highlights.en.map((item) => (
-              <div key={item} className="flex items-start gap-3 rounded-xl border border-[#e0dfdc] bg-white p-4">
-                <CheckCircle2 className="w-4 h-4 text-[#0a66c2] mt-0.5 flex-shrink-0" />
-                <p className="text-sm text-[#666666] leading-relaxed">{item}</p>
-              </div>
+              <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-[#434343]">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0a66c2]" />
+                {item}
+              </li>
             ))}
-          </div>
+          </ul>
 
-          {/* Timeline Layout - Full width, centered */}
-          <div className="relative max-w-6xl mx-auto px-4 sm:px-8" data-aos="fade-up" data-aos-duration="1000">
-            <div className="relative">
-              {/* Timeline Items */}
-              <div className="relative space-y-0 pt-4">
-                {visibleExperiences.map((exp, index) => {
-                  const isEven = index % 2 === 0;
-                  return (
-                    <div key={index} ref={cardRefs.current[index]}>
-                    <TimelineItem
-                      experience={exp}
-                      index={index}
-                        onMouseEnter={() => {
-                          // Clear any pending hide timeout
-                          if (hideCardTimeoutRef.current) {
-                            clearTimeout(hideCardTimeoutRef.current);
-                            hideCardTimeoutRef.current = null;
-                          }
-                          
-                          setSelectedExperienceIndex(index);
-                          setIsModalOpen(true);
-                          // Position card 10px from button horizontally
-                          // Card start point should align with button start point in Y axis
-                          setTimeout(() => {
-                            if (cardRefs.current[index]?.current) {
-                              // Find the button element within the ref
-                              const wrapper = cardRefs.current[index].current;
-                              const button = wrapper.querySelector('button');
-                              if (!button) return;
-                              
-                              const rect = button.getBoundingClientRect();
-                              const modalWidth = 700;
-                              const gap = 30; // 30px gap from button
-                              
-                              let left, right;
-                              if (isEven) {
-                                // Left side button: card appears 10px from button's right side
-                                left = `${rect.right + gap}px`;
-                                right = 'auto';
-                              } else {
-                                // Right side button: card appears 10px from button's left side
-                                // Card's right edge should be 10px from button's left edge
-                                left = `${rect.left - modalWidth - gap}px`;
-                                right = 'auto';
-                              }
-                              
-                              // Card top should align with button top (start point in Y)
-                              const top = `${rect.top}px`;
-                              
-                              setModalPosition({ top, left, right, transform: 'translateY(0)' });
-                            }
-                          }, 0);
-                        }}
-                        onMouseLeave={() => {
-                          // Delay hiding the card by 0.5 seconds
-                          hideCardTimeoutRef.current = setTimeout(() => {
-                            setIsModalOpen(false);
-                            hideCardTimeoutRef.current = null;
-                          }, 500);
-                        }}
-                      isLast={index === experiences.length - 1}
-                    />
-                    </div>
-                  );
-                })}
+          <ol className="mt-12 border-t border-[#e0dfdc]">
+            {experiences.map((role) => (
+              <li key={role.company + role.period} className="grid gap-3 border-b border-[#e0dfdc] py-8 md:grid-cols-[15rem_1fr] md:gap-10">
+                <div>
+                  <p className="text-sm font-medium text-[#191919]">{role.period}</p>
+                  {role.location && (
+                    <p className="mt-1 text-sm text-[#666666]">{role.location}</p>
+                  )}
                 </div>
-              </div>
-            </div>
-            
-          {/* Experience Details Card - Shows on hover */}
-          {isModalOpen && (
-            <div
-              onMouseEnter={() => {
-                // Clear any pending hide timeout when hovering over card
-                if (hideCardTimeoutRef.current) {
-                  clearTimeout(hideCardTimeoutRef.current);
-                  hideCardTimeoutRef.current = null;
-                }
-                setIsModalOpen(true);
-              }}
-              onMouseLeave={() => {
-                // Delay hiding the card by 0.5 seconds
-                hideCardTimeoutRef.current = setTimeout(() => {
-                  setIsModalOpen(false);
-                  hideCardTimeoutRef.current = null;
-                }, 500);
-              }}
-            >
-              <ExperienceDetailCard 
-                experience={visibleExperiences[selectedExperienceIndex]} 
-                position={modalPosition}
-              />
-              </div>
-          )}
+                <div>
+                  <h4 className="text-lg font-semibold leading-snug text-[#191919]">{role.title}</h4>
+                  <p className="mt-1 text-sm font-medium text-[#0a66c2]">{role.company}</p>
+                  <ul className="mt-4 space-y-2">
+                    {role.achievements.map((item) => (
+                      <li key={item} className="flex items-start gap-3 text-sm leading-relaxed text-[#434343]">
+                        <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#666666]" />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  {role.techStack?.length > 0 && (
+                    <p className="mt-4 text-sm leading-relaxed text-[#666666]">
+                      {role.techStack.join(" · ")}
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
 
           <section className="mt-20 rounded-2xl border border-[#e0dfdc] bg-[#ffffff] p-6 sm:p-8" data-aos="fade-up" data-aos-duration="1000">
             <h3 className="font-serif text-3xl text-[#191919]">{t("educationLanguages")}</h3>
@@ -998,7 +448,6 @@ const AboutPage = () => {
               ))}
             </ul>
           </section>
-        </div>
 
       </div>
     </div>

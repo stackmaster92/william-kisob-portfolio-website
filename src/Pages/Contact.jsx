@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Share2, User, Mail, MessageSquare, Send } from "lucide-react";
 import SocialLinks from "../components/SocialLinks";
-import AppointmentScheduler from "../components/AppointmentScheduler";
 import Swal from "sweetalert2";
 import AOS from "aos";
 import "aos/dist/aos.css";
@@ -225,25 +224,6 @@ const ContactPage = () => {
           <div className="bg-white rounded-3xl border border-[#e0dfdc] shadow-sm p-5 py-10 sm:p-10 transform transition-all duration-500 hover:shadow-[#004182]/10">
             <SocialLinks />
           </div>
-        </div>
-      </div>
-
-      {/* Appointment section */}
-      <div className="pb-16 2xl:pr-[3.1%] lg:pr-[3.8%] md:px-0">
-        <div className="container px-[1%]">
-          <div className="text-left mb-6 sm:px-0 px-[5%]">
-            <h2
-              data-aos="fade-down"
-              data-aos-duration="1000"
-              className="text-xl md:text-2xl font-bold flex items-center gap-2 w-full"
-            >
-              <span className="text-[#0a66c2]">04.</span>
-              <span className="text-[#0a66c2]">{t("appointmentTitle")}</span>
-              <span className="h-[1px] flex-1 bg-gradient-to-r from-[#0a66c2]/60 to-transparent ml-2"></span>
-            </h2>
-          </div>
-
-          <AppointmentScheduler />
         </div>
       </div>
     </div>
